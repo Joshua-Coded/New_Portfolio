@@ -8,22 +8,24 @@ const config = {
 const theme = extendTheme({
   config,
   colors: {
-    // "Sahel Dusk" — charcoal-green surface, ochre primary accent, terracotta
-    // secondary accent. Replaces the previous navy/indigo/green system.
+    // "Food Systems" — drawn from the Africa Food Systems Forum logo in the
+    // hero photo: forest green primary, harvest red secondary, orange and
+    // gold arcs as warm accents, deep slate-green dark surface.
     brand: {
-      primary: '#A6631D',      // golden ochre — CTAs, hero emphasis word, links
-      primaryDark: '#8F551A',  // gradient/hover start, or accent text on light bg
-      primaryLight: '#C17817', // gradient/hover end, lighter tint
-      primaryTint: '#D9A056',  // light ochre for text/icons on dark surfaces
-      secondary: '#A8492B',    // burnt terracotta — secondary accent
-      secondaryDark: '#8A3B22',
-      secondaryLight: '#C2624A',
-      navy: '#1B2620',         // deep charcoal-green dark surface (was navy blue)
-      navyLight: '#243530',
+      primary: '#477534',      // forest green — CTAs, hero emphasis word, links
+      primaryDark: '#3A6129',  // gradient/hover start, or accent text on light bg
+      primaryLight: '#5E8E45', // gradient/hover end, lighter tint
+      primaryTint: '#A9C98A',  // light green for text/icons on dark surfaces
+      secondary: '#B8453A',    // harvest red — secondary accent
+      secondaryDark: '#963629',
+      secondaryLight: '#D9893F', // logo orange — warm end of brand gradients
+      accent: '#E0A93A',       // logo gold — highlights on dark surfaces
+      navy: '#1E2D26',         // deep slate-green dark surface (logo wordmark)
+      navyLight: '#2A3B33',
       surface: '#F8F7F4',      // warm off-white base
-      muted: '#6B6058',        // warm muted text
+      muted: '#5F625B',        // muted text
       border: '#E3DCCF',       // warm border/divider
-      status: '#5B7A4B',       // moss green — "available" status dot only
+      status: '#7FA33E',       // leaf green — "available" status dot only
     },
   },
   styles: {
@@ -34,7 +36,7 @@ const theme = extendTheme({
         fontFamily: `var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
       },
       '*::selection': {
-        bg: '#A6631D',
+        bg: '#477534',
         color: 'white',
       },
     },
@@ -59,8 +61,8 @@ const theme = extendTheme({
             borderRadius: '8px',
             borderColor: '#E3DCCF',
             bg: 'white',
-            _hover: { borderColor: '#A6631D' },
-            _focus: { borderColor: '#A6631D', boxShadow: '0 0 0 1px #A6631D' },
+            _hover: { borderColor: '#477534' },
+            _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
           },
         },
       },
@@ -71,8 +73,8 @@ const theme = extendTheme({
           borderRadius: '8px',
           borderColor: '#E3DCCF',
           bg: 'white',
-          _hover: { borderColor: '#A6631D' },
-          _focus: { borderColor: '#A6631D', boxShadow: '0 0 0 1px #A6631D' },
+          _hover: { borderColor: '#477534' },
+          _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
         },
       },
     },
@@ -83,8 +85,8 @@ const theme = extendTheme({
             borderRadius: '8px',
             borderColor: '#E3DCCF',
             bg: 'white',
-            _hover: { borderColor: '#A6631D' },
-            _focus: { borderColor: '#A6631D', boxShadow: '0 0 0 1px #A6631D' },
+            _hover: { borderColor: '#477534' },
+            _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
           },
         },
       },

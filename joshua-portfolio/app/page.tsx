@@ -61,7 +61,7 @@ const services = [
     description:
       "Digital platforms and data systems that drive food security programs across Sub-Saharan Africa.",
     accent: "brand.primaryLight",
-    accentBg: "rgba(193,120,23,0.1)",
+    accentBg: "rgba(94,142,69,0.1)",
     link: "/expertise",
   },
   {
@@ -70,7 +70,7 @@ const services = [
     description:
       "End-to-end monitoring frameworks and data pipelines that measure program performance at scale.",
     accent: "brand.secondaryLight",
-    accentBg: "rgba(194,98,74,0.1)",
+    accentBg: "rgba(217,137,63,0.1)",
     link: "/expertise",
   },
   {
@@ -135,8 +135,8 @@ export default function Home() {
       >
         <Box
           position="absolute" inset={0}
-          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(166,99,29,0.09) 0%, transparent 60%),
-                   radial-gradient(ellipse 50% 40% at 10% 80%, rgba(168,73,43,0.08) 0%, transparent 55%)"
+          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(71,117,52,0.09) 0%, transparent 60%),
+                   radial-gradient(ellipse 50% 40% at 10% 80%, rgba(184,69,58,0.08) 0%, transparent 55%)"
           pointerEvents="none"
         />
         <Box
@@ -217,7 +217,7 @@ export default function Home() {
                       _hover={{
                         bgGradient: "linear(135deg, brand.primaryDark, brand.primary)",
                         transform: "translateY(-2px)",
-                        boxShadow: "0 12px 32px rgba(166,99,29,0.4)",
+                        boxShadow: "0 12px 32px rgba(71,117,52,0.4)",
                       }}
                       transition="all 0.2s"
                       rightIcon={<FaArrowRight size={12} />}
@@ -293,24 +293,36 @@ export default function Home() {
                 >
                   <Box
                     position="absolute" inset={0}
-                    bgImage="url('/Joshua_Alana.jpg')"
+                    bgImage="url('/joshua-pavilion.jpg')"
                     bgSize="cover"
-                    bgPosition="top center"
+                    bgPosition="center 30%"
                   />
                   <Box
                     position="absolute" inset={0}
-                    bgGradient="linear(to-b, transparent 55%, rgba(27,38,32,0.6))"
+                    bgGradient="linear(to-b, transparent 50%, rgba(30,45,38,0.85))"
                     pointerEvents="none"
                   />
                   <Box
                     position="absolute" inset={0}
-                    bgGradient="linear(180deg, rgba(166,99,29,0.15) 0%, transparent 30%)"
+                    bgGradient="linear(180deg, rgba(71,117,52,0.18) 0%, transparent 35%)"
                     pointerEvents="none"
                   />
-                  {/* Brand-gradient accent line */}
+                  {/* Event caption */}
+                  <Box position="absolute" left={6} right={6} bottom={7}>
+                    <Text
+                      fontSize="xs" fontWeight="700" color="brand.accent"
+                      letterSpacing="widest" textTransform="uppercase" mb={1}
+                    >
+                      Africa Food Systems Forum
+                    </Text>
+                    <Text fontFamily="heading" fontSize="lg" color="white" lineHeight="1.3">
+                      UAE–Africa Pavilion, Global Food Week 2026
+                    </Text>
+                  </Box>
+                  {/* Brand-gradient accent line — echoes the logo's arcs */}
                   <Box
                     position="absolute" bottom={0} left={0} right={0} h="4px"
-                    bgGradient="linear(90deg, brand.primaryLight, brand.secondaryLight)"
+                    bgGradient="linear(90deg, brand.secondary, brand.secondaryLight, brand.accent, brand.primaryLight)"
                   />
                 </MotionBox>
 
@@ -321,7 +333,7 @@ export default function Home() {
                   bgGradient="linear(135deg, brand.primaryLight, brand.secondaryLight)"
                   rounded="xl"
                   transform="rotate(12deg)"
-                  boxShadow="0 14px 34px rgba(194,98,74,0.35)"
+                  boxShadow="0 14px 34px rgba(217,137,63,0.35)"
                 />
               </MotionBox>
             </GridItem>
@@ -618,7 +630,7 @@ export default function Home() {
             >
               <Box
                 position="absolute" inset={0}
-                bgImage="radial-gradient(ellipse 60% 70% at 50% 0%, rgba(166,99,29,0.3) 0%, transparent 65%)"
+                bgImage="radial-gradient(ellipse 60% 70% at 50% 0%, rgba(71,117,52,0.3) 0%, transparent 65%)"
                 pointerEvents="none"
                 rounded="3xl"
               />
@@ -672,7 +684,7 @@ export default function Home() {
                     _hover={{
                       bgGradient: "linear(135deg, brand.primaryDark, brand.primary)",
                       transform: "translateY(-2px)",
-                      boxShadow: "0 12px 32px rgba(166,99,29,0.5)",
+                      boxShadow: "0 12px 32px rgba(71,117,52,0.5)",
                     }}
                     transition="all 0.2s"
                     rightIcon={<FaArrowRight size={12} />}

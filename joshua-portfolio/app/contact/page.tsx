@@ -160,7 +160,7 @@ export default function Contact() {
     bg: "gray.50",
     borderColor: "brand.border",
     _hover: { borderColor: "brand.primaryTint", bg: "white" },
-    _focus: { borderColor: "brand.primary", boxShadow: "0 0 0 1px #A6631D", bg: "white" },
+    _focus: { borderColor: "brand.primary", boxShadow: "0 0 0 1px #477534", bg: "white" },
     color: "gray.800",
     fontSize: "sm",
     h: "46px",
@@ -181,8 +181,8 @@ export default function Contact() {
       >
         <Box
           position="absolute" inset={0}
-          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(166,99,29,0.09) 0%, transparent 60%),
-                   radial-gradient(ellipse 50% 40% at 5% 90%, rgba(168,73,43,0.08) 0%, transparent 55%)"
+          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(71,117,52,0.09) 0%, transparent 60%),
+                   radial-gradient(ellipse 50% 40% at 5% 90%, rgba(184,69,58,0.08) 0%, transparent 55%)"
           pointerEvents="none"
         />
         <Box
@@ -339,7 +339,7 @@ export default function Contact() {
                           bg="gray.50"
                           borderColor="brand.border"
                           _hover={{ borderColor: "brand.primaryTint", bg: "white" }}
-                          _focus={{ borderColor: "brand.primary", boxShadow: "0 0 0 1px #A6631D", bg: "white" }}
+                          _focus={{ borderColor: "brand.primary", boxShadow: "0 0 0 1px #477534", bg: "white" }}
                           color="gray.800"
                           fontSize="sm"
                           h="46px"
@@ -371,7 +371,7 @@ export default function Contact() {
                           bg="gray.50"
                           borderColor="brand.border"
                           _hover={{ borderColor: "brand.primaryTint", bg: "white" }}
-                          _focus={{ borderColor: "brand.primary", boxShadow: "0 0 0 1px #A6631D", bg: "white" }}
+                          _focus={{ borderColor: "brand.primary", boxShadow: "0 0 0 1px #477534", bg: "white" }}
                           color="gray.800"
                           fontSize="sm"
                           rounded="lg"
@@ -394,7 +394,7 @@ export default function Contact() {
                         _hover={{
                           bgGradient: "linear(135deg, brand.primaryDark, brand.primary)",
                           transform: "translateY(-2px)",
-                          boxShadow: "0 12px 32px rgba(166,99,29,0.4)",
+                          boxShadow: "0 12px 32px rgba(71,117,52,0.4)",
                         }}
                         transition="all 0.2s"
                       >
@@ -506,7 +506,7 @@ export default function Contact() {
                     </Text>
                     <VStack align="flex-start" spacing={4} mb={5}>
                       <Flex align="center" gap={3}>
-                        <Flex w={8} h={8} rounded="md" bg="rgba(194,98,74,0.1)" align="center" justify="center">
+                        <Flex w={8} h={8} rounded="md" bg="rgba(217,137,63,0.1)" align="center" justify="center">
                           <Box w={2} h={2} rounded="full" bg="brand.status"
                             sx={{ animation: "pulse 2s infinite" }}
                           />
@@ -519,7 +519,7 @@ export default function Contact() {
                         </Box>
                       </Flex>
                       <Flex align="center" gap={3}>
-                        <Flex w={8} h={8} rounded="md" bg="rgba(193,120,23,0.1)" align="center" justify="center">
+                        <Flex w={8} h={8} rounded="md" bg="rgba(94,142,69,0.1)" align="center" justify="center">
                           <Icon as={FaMapMarkerAlt} boxSize={3.5} color="brand.primaryTint" />
                         </Flex>
                         <Box>

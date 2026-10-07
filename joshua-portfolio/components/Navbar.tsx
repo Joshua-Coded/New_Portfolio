@@ -33,7 +33,7 @@ export default function Navbar() {
       position="fixed"
       top={0}
       w="full"
-      bg="rgba(27,38,32,0.92)"
+      bg="rgba(30,45,38,0.92)"
       backdropFilter="blur(16px)"
       borderBottom="1px solid rgba(255,255,255,0.07)"
       zIndex={1000}
@@ -93,7 +93,7 @@ export default function Navbar() {
               h="36px"
               fontSize="sm"
               rounded="md"
-              _hover={{ bg: 'brand.primaryDark', boxShadow: '0 4px 14px rgba(166,99,29,0.35)', transform: 'translateY(-1px)' }}
+              _hover={{ bg: 'brand.primaryDark', boxShadow: '0 4px 14px rgba(71,117,52,0.35)', transform: 'translateY(-1px)' }}
               transition="all 0.15s"
             >
               Contact

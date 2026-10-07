@@ -60,7 +60,7 @@ export default function Footer() {
         position="absolute" top="-100px" left="50%"
         transform="translateX(-50%)"
         w="800px" h="300px"
-        bgGradient="radial(ellipse, rgba(166,99,29,0.15) 0%, transparent 70%)"
+        bgGradient="radial(ellipse, rgba(71,117,52,0.15) 0%, transparent 70%)"
         pointerEvents="none"
       />
       <Box
@@ -109,7 +109,7 @@ export default function Footer() {
               bgGradient: 'linear(135deg, brand.primaryDark, brand.primary)',
               textDecoration: 'none',
               transform: 'translateY(-2px)',
-              boxShadow: '0 12px 32px rgba(166,99,29,0.4)',
+              boxShadow: '0 12px 32px rgba(71,117,52,0.4)',
             }}
             transition="all 0.2s"
           >

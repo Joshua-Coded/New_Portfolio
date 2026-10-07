@@ -69,7 +69,7 @@ const timeline = [
     organisation: "AGRA — Alliance for a Green Revolution in Africa",
     location: "Kigali, Rwanda",
     accent: "brand.primaryLight",
-    accentBg: "rgba(193,120,23,0.08)",
+    accentBg: "rgba(94,142,69,0.08)",
     description:
       "Leading the development of technology products, data management systems, and monitoring & evaluation frameworks that track program performance across multiple African countries under the AFS Forum (AFSF).",
   },
@@ -79,7 +79,7 @@ const timeline = [
     organisation: "African Leadership University",
     location: "Kigali, Rwanda",
     accent: "brand.secondaryLight",
-    accentBg: "rgba(194,98,74,0.08)",
+    accentBg: "rgba(217,137,63,0.08)",
     description:
       "Specialized in low-level systems engineering, artificial intelligence & machine learning, full-stack web development, and blockchain technologies. Built a strong academic foundation in technology applied to African development contexts.",
   },
@@ -100,14 +100,14 @@ const skills: { category: string; items: string[]; accent: string; accentBg: str
     category: "Programming",
     items: ["Python", "JavaScript", "TypeScript", "R", "SQL", "C"],
     accent: "brand.primaryLight",
-    accentBg: "rgba(193,120,23,0.1)",
+    accentBg: "rgba(94,142,69,0.1)",
     icon: FaCode,
   },
   {
     category: "Data & Analytics",
     items: ["Power BI", "Tableau", "PostgreSQL", "TensorFlow", "Statistical Modeling"],
     accent: "brand.secondaryLight",
-    accentBg: "rgba(194,98,74,0.1)",
+    accentBg: "rgba(217,137,63,0.1)",
     icon: FaChartBar,
   },
   {
@@ -147,8 +147,8 @@ export default function About() {
       >
         <Box
           position="absolute" inset={0}
-          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(166,99,29,0.09) 0%, transparent 60%),
-                   radial-gradient(ellipse 50% 40% at 5% 90%, rgba(168,73,43,0.08) 0%, transparent 55%)"
+          bgImage="radial-gradient(ellipse 80% 60% at 60% 0%, rgba(71,117,52,0.09) 0%, transparent 60%),
+                   radial-gradient(ellipse 50% 40% at 5% 90%, rgba(184,69,58,0.08) 0%, transparent 55%)"
           pointerEvents="none"
         />
         <Box
@@ -681,7 +681,7 @@ export default function About() {
             >
               <Box
                 position="absolute" inset={0}
-                bgImage="radial-gradient(ellipse 60% 70% at 50% 0%, rgba(166,99,29,0.3) 0%, transparent 65%)"
+                bgImage="radial-gradient(ellipse 60% 70% at 50% 0%, rgba(71,117,52,0.3) 0%, transparent 65%)"
                 pointerEvents="none"
                 rounded="3xl"
               />
@@ -735,7 +735,7 @@ export default function About() {
                     _hover={{
                       bgGradient: "linear(135deg, brand.primaryDark, brand.primary)",
                       transform: "translateY(-2px)",
-                      boxShadow: "0 12px 32px rgba(166,99,29,0.5)",
+                      boxShadow: "0 12px 32px rgba(71,117,52,0.5)",
                     }}
                     transition="all 0.2s"
                     rightIcon={<FaArrowRight size={12} />}

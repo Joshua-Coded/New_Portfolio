@@ -239,7 +239,7 @@ export default function Projects() {
       >
         <Box
           position="absolute" inset={0}
-          bgImage="radial-gradient(ellipse 70% 50% at 50% 0%, rgba(166,99,29,0.08) 0%, transparent 65%)"
+          bgImage="radial-gradient(ellipse 70% 50% at 50% 0%, rgba(71,117,52,0.08) 0%, transparent 65%)"
           pointerEvents="none"
         />
         <Box
@@ -457,7 +457,7 @@ export default function Projects() {
             >
               <Box
                 position="absolute" inset={0}
-                bgImage="radial-gradient(ellipse 50% 80% at 50% 100%, rgba(166,99,29,0.25) 0%, transparent 70%)"
+                bgImage="radial-gradient(ellipse 50% 80% at 50% 100%, rgba(71,117,52,0.25) 0%, transparent 70%)"
                 pointerEvents="none"
                 rounded="3xl"
               />
@@ -482,7 +482,7 @@ export default function Projects() {
                     bgGradient: 'linear(135deg, brand.primaryDark, brand.primary)',
                     textDecoration: 'none',
                     transform: 'translateY(-2px)',
-                    boxShadow: '0 16px 40px rgba(166,99,29,0.4)',
+                    boxShadow: '0 16px 40px rgba(71,117,52,0.4)',
                   }}
                   transition="all 0.2s"
                 >
