@@ -162,8 +162,26 @@ export default function Expertise() {
         </Container>
       </Box>
 
-      {/* ── FRAMEWORKS ───────────────────────────────────────────── */}
+      {/* ── CLIENTS ──────────────────────────────────────────────── */}
       <Box py={SECTION_PY} bg="#EAF3EE">
+        <Container maxW="container.xl">
+          <SectionHeader eyebrow="Clients & Partners" title="Who I Work With" />
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+            {clients.map((c, i) => (
+              <Reveal key={c.name} delay={(i % 2) * 0.05} {...cardStyle} p={{ base: 7, md: 9 }}>
+                <Heading as="h3" fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
+                  {c.name}
+                </Heading>
+                <Text mt={1} fontSize="sm" color="brand.primary" fontWeight="600">{c.full}</Text>
+                <Text mt={4} fontSize="md" color="gray.600" lineHeight="1.75">{c.description}</Text>
+              </Reveal>
+            ))}
+          </SimpleGrid>
+        </Container>
+      </Box>
+
+      {/* ── FRAMEWORKS ───────────────────────────────────────────── */}
+      <Box py={SECTION_PY} bg="#F5F7F6">
         <Container maxW="container.xl">
           <SectionHeader
             align="center"
@@ -181,24 +199,6 @@ export default function Expertise() {
               </Text>
             ))}
           </Flex>
-        </Container>
-      </Box>
-
-      {/* ── CLIENTS ──────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
-        <Container maxW="container.xl">
-          <SectionHeader eyebrow="Clients & Partners" title="Who I Work With" />
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
-            {clients.map((c, i) => (
-              <Reveal key={c.name} delay={(i % 2) * 0.05} {...cardStyle} p={{ base: 7, md: 9 }}>
-                <Heading as="h3" fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
-                  {c.name}
-                </Heading>
-                <Text mt={1} fontSize="sm" color="brand.primary" fontWeight="600">{c.full}</Text>
-                <Text mt={4} fontSize="md" color="gray.600" lineHeight="1.75">{c.description}</Text>
-              </Reveal>
-            ))}
-          </SimpleGrid>
         </Container>
       </Box>
 

@@ -34,7 +34,7 @@ export function HeroTexture() {
 }
 
 /** Vertical rhythm for every full-width section. */
-export const SECTION_PY = { base: 16, md: 24 }
+export const SECTION_PY = { base: 16, md: 20 }
 
 /** One card style for the whole site. Spread onto a Box / MotionBox. */
 export const cardStyle: BoxProps = {
@@ -63,7 +63,7 @@ export function SectionHeader({
   action,
   align = 'left',
   dark = false,
-  mb = { base: 10, md: 16 },
+  mb = { base: 10, md: 14 },
 }: {
   eyebrow: string
   title: ReactNode
@@ -92,7 +92,7 @@ export function SectionHeader({
   const actionEl = action && (
     <Flex
       as={Link} href={action.href} display="inline-flex" alignItems="center" gap={2}
-      mt={lead ? 5 : 0} fontSize="sm" fontWeight="600" color="brand.primary"
+      fontSize="sm" fontWeight="600" color="brand.primary"
       _hover={{ gap: 3 }} transition="gap 0.15s"
     >
       {action.label} <FaArrowRight size={11} />
@@ -104,30 +104,22 @@ export function SectionHeader({
       <Box textAlign="center" mb={mb} maxW="640px" mx="auto">
         {eyebrowEl}
         {titleEl}
-        {lead && <Text mt={5} fontSize="md" lineHeight="1.8" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
-        {actionEl && <Box mt={2}>{actionEl}</Box>}
+        {lead && <Text mt={5} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
       </Box>
     )
   }
 
+  // Stacked: eyebrow, title, lead read top-to-bottom; the action link sits on
+  // the right, aligned with the bottom of the title block.
   return (
-    <Grid
-      mb={mb}
-      templateColumns={{ base: '1fr', lg: lead || action ? '1fr 1fr' : '1fr' }}
-      gap={{ base: 5, lg: 16 }}
-      alignItems="end"
-    >
-      <Box>
+    <Flex mb={mb} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={5}>
+      <Box maxW="680px">
         {eyebrowEl}
         {titleEl}
+        {lead && <Text mt={4} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
       </Box>
-      {(lead || action) && (
-        <Box maxW="520px" justifySelf={{ lg: 'end' }} w="full">
-          {lead && <Text fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
-          {actionEl}
-        </Box>
-      )}
-    </Grid>
+      {action && <Box flexShrink={0} pb={1}>{actionEl}</Box>}
+    </Flex>
   )
 }
 

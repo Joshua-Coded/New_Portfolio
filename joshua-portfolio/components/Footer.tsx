@@ -25,9 +25,9 @@ import Link from 'next/link'
 
 const navLinks = [
   { href: '/about', label: 'About' },
-  { href: '/work', label: 'Work' },
-  { href: '/expertise', label: 'Expertise' },
+  { href: '/expertise', label: 'Services' },
   { href: '/projects', label: 'Projects' },
+  { href: '/work', label: 'Experience' },
   { href: '/contact', label: 'Contact' },
 ]
 

@@ -202,8 +202,6 @@ export default function Home() {
         </Container>
       </Box>
 
-      <TechMarquee />
-
       <StatsStrip stats={impactStats} bg="white" />
 
       {/* ── SERVICES ─────────────────────────────────────────────── */}
@@ -231,34 +229,8 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* ── PROCESS ──────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
-        <Container maxW="container.xl">
-          <SectionHeader
-            eyebrow="Approach"
-            title="How I Work"
-            lead="Every engagement follows a structured methodology designed to deliver measurable outcomes — from the first workshop to the final handover."
-          />
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 10, md: 12 }}>
-            {processSteps.map((step, i) => (
-              <Reveal key={step.number} delay={i * 0.08} borderTop="2px solid" borderColor="brand.primary" pt={8}>
-                <Text fontFamily="heading" fontSize="5xl" fontWeight="600" color="brand.primary" lineHeight="1" letterSpacing="-0.03em">
-                  {step.number}
-                </Text>
-                <Heading as="h3" mt={6} fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
-                  {step.title}
-                </Heading>
-                <Text mt={3} fontSize="md" color="gray.600" lineHeight="1.75">
-                  {step.description}
-                </Text>
-              </Reveal>
-            ))}
-          </SimpleGrid>
-        </Container>
-      </Box>
-
       {/* ── FEATURED PROJECTS ───────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#EAF3EE">
+      <Box py={SECTION_PY} bg="#F5F7F6">
         <Container maxW="container.xl">
           <SectionHeader
             eyebrow="Live Platforms"
@@ -290,6 +262,35 @@ export default function Home() {
           </SimpleGrid>
         </Container>
       </Box>
+
+      {/* ── PROCESS ──────────────────────────────────────────────── */}
+      <Box py={SECTION_PY} bg="#EAF3EE">
+        <Container maxW="container.xl">
+          <SectionHeader
+            eyebrow="Approach"
+            title="How I Work"
+            lead="Every engagement follows a structured methodology designed to deliver measurable outcomes — from the first workshop to the final handover."
+          />
+          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 10, md: 12 }}>
+            {processSteps.map((step, i) => (
+              <Reveal key={step.number} delay={i * 0.08} borderTop="2px solid" borderColor="brand.primary" pt={8}>
+                <Text fontFamily="heading" fontSize="5xl" fontWeight="600" color="brand.primary" lineHeight="1" letterSpacing="-0.03em">
+                  {step.number}
+                </Text>
+                <Heading as="h3" mt={6} fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
+                  {step.title}
+                </Heading>
+                <Text mt={3} fontSize="md" color="gray.600" lineHeight="1.75">
+                  {step.description}
+                </Text>
+              </Reveal>
+            ))}
+          </SimpleGrid>
+        </Container>
+      </Box>
+
+      {/* Tools I work with */}
+      <TechMarquee />
 
       <CtaBanner bg="#F5F7F6" />
     </Box>

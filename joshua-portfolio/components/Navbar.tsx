@@ -15,11 +15,12 @@ import { HamburgerIcon, CloseIcon } from '@chakra-ui/icons'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+// Ordered the way a visitor decides: who → what you offer → proof → track record.
 const navLinks = [
   { href: '/about', label: 'About' },
-  { href: '/work', label: 'Work' },
-  { href: '/expertise', label: 'Expertise' },
+  { href: '/expertise', label: 'Services' },
   { href: '/projects', label: 'Projects' },
+  { href: '/work', label: 'Experience' },
 ]
 
 export default function Navbar() {
