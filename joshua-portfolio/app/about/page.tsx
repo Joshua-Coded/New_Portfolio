@@ -10,7 +10,7 @@ import {
   FaLinkedin,
   FaGithub,
 } from "react-icons/fa";
-import { CtaBig, IconTile, PageHero, Reveal, RotatingBadge, SECTION_PY, SectionHeader } from "@/components/ui";
+import { Collage, CtaBig, IconTile, PageHero, Reveal, RotatingBadge, SECTION_PY, SectionHeader } from "@/components/ui";
 
 const timeline = [
   {
@@ -68,6 +68,21 @@ export default function About() {
         title="About"
         highlight="me."
         lead="A technology professional at the intersection of software engineering, data science, and agricultural development."
+        facts={[
+          { k: "Based in", v: "Kigali, Rwanda" },
+          { k: "Role", v: "IT Consultant, AGRA" },
+          { k: "Education", v: "African Leadership University" },
+        ]}
+        visual={
+          <Collage
+            images={[
+              { src: "/Joshua_Alana.jpg", alt: "Joshua Alana", pos: "center 20%" },
+              { src: "/joshua-pavilion.jpg", alt: "Joshua at the UAE–Africa Pavilion", pos: "center 30%" },
+              { src: "/projects/afsf-me-landing.png", alt: "AFSF M&E platform" },
+            ]}
+            badge={<RotatingBadge text="Software Engineer • IT Consultant • " size={120} />}
+          />
+        }
         words={["Software Engineer", "IT Consultant", "M&E Specialist", "Data Systems", "Kigali, Rwanda"]}
       />
 

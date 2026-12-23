@@ -10,7 +10,9 @@ import {
   Button,
   Container,
   Flex,
+  Grid,
   Heading,
+  SimpleGrid,
   Icon,
   Text,
 } from '@chakra-ui/react'
@@ -128,29 +130,77 @@ export function RotatingBadge({ text, size = 132, center }: { text: string; size
 
 /** Header for every inner page: chapter label, giant title, lead, word band. */
 export function PageHero({
-  index, eyebrow, title, highlight, lead, aside, words,
+  index, eyebrow, title, highlight, lead, aside, words, visual, facts,
 }: {
   index: string; eyebrow: string; title: string; highlight?: string; lead: ReactNode; aside?: ReactNode; words?: string[]
+  visual?: ReactNode; facts?: { k: string; v: string }[]
 }) {
   return (
     <>
-      <Box bg="brand.paper" pt={{ base: 32, md: 44 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
+      <Box bg="brand.paper" pt={{ base: 28, md: 36 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
+        {/* faint dot grid for texture */}
+        <Box position="absolute" inset={0} opacity={0.5} pointerEvents="none"
+          bgImage="radial-gradient(rgba(11,20,17,0.09) 1px, transparent 1px)" bgSize="22px 22px"
+          sx={{ maskImage: 'linear-gradient(to bottom, black, transparent 85%)' }} />
         <Container maxW="container.xl" position="relative">
-          <Eyebrow index={index} label={eyebrow} />
-          <Heading as="h1" mt={8} fontSize={{ base: '56px', md: '96px', lg: '120px' }} fontWeight="700"
-            color="brand.ink" letterSpacing="-0.05em" lineHeight="0.92">
-            {title}
-            {highlight && <>{' '}<Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">{highlight}</Box></>}
-          </Heading>
-          <Flex mt={{ base: 10, md: 14 }} pt={8} borderTop="1px solid" borderColor="brand.ink"
-            direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={8}>
-            <Text fontSize={{ base: 'lg', md: 'xl' }} color="gray.700" lineHeight="1.65" maxW="600px">{lead}</Text>
-            {aside}
-          </Flex>
+          <Grid templateColumns={{ base: '1fr', lg: visual ? '7fr 5fr' : '1fr' }} gap={{ base: 12, lg: 16 }} alignItems="center">
+            <Box>
+              <Eyebrow index={index} label={eyebrow} />
+              <Heading as="h1" mt={8} fontSize={{ base: '56px', md: '96px', xl: visual ? '112px' : '120px' }} fontWeight="700"
+                color="brand.ink" letterSpacing="-0.05em" lineHeight="0.92">
+                {title}
+                {highlight && <>{' '}<Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">{highlight}</Box></>}
+              </Heading>
+              <Text mt={{ base: 8, md: 10 }} fontSize={{ base: 'lg', md: 'xl' }} color="gray.700" lineHeight="1.65" maxW="560px">{lead}</Text>
+            </Box>
+            {visual && <Box position="relative">{visual}</Box>}
+          </Grid>
+          {(facts || aside) && (
+            <Flex mt={{ base: 12, md: 16 }} borderTop="1px solid" borderColor="brand.ink"
+              direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'stretch', md: 'flex-end' }} gap={{ base: 6, md: 8 }}>
+              {facts && (
+                <SimpleGrid columns={{ base: 1, sm: facts.length }} flex={1}>
+                  {facts.map((f, i) => (
+                    <Box key={f.k} pt={5} pb={{ base: 3, sm: 0 }} pl={{ sm: i ? 8 : 0 }}
+                      borderLeftWidth={{ sm: i ? '1px' : 0 }} borderColor="brand.border">
+                      <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="gray.500">{f.k}</Text>
+                      <Text mt={1} fontFamily="heading" fontSize="xl" color="brand.ink">{f.v}</Text>
+                    </Box>
+                  ))}
+                </SimpleGrid>
+              )}
+              {aside && <Box pt={5}>{aside}</Box>}
+            </Flex>
+          )}
         </Container>
       </Box>
       {words && <WordMarquee words={words} tone="forest" size="md" />}
     </>
+  )
+}
+
+/** Overlapping, slightly rotated image cards for page heroes. */
+export function Collage({ images, badge }: { images: { src: string; alt: string; pos?: string }[]; badge?: ReactNode }) {
+  const layout = [
+    { top: '0', left: '0', w: '78%', h: '72%', rot: '-2deg', z: 1 },
+    { bottom: '0', right: '0', w: '62%', h: '56%', rot: '3deg', z: 2 },
+    { top: '8%', right: '0', w: '34%', h: '30%', rot: '6deg', z: 0 },
+  ]
+  return (
+    <Box position="relative" h={{ base: '380px', md: '500px' }}>
+      {images.slice(0, 3).map((img, i) => {
+        const l = layout[i]
+        return (
+          <Box key={img.src} position="absolute" top={l.top} left={l.left} right={l.right} bottom={l.bottom}
+            w={l.w} h={l.h} zIndex={l.z} rounded="2xl" overflow="hidden" bg="brand.mint"
+            border="6px solid white" boxShadow="0 24px 60px -20px rgba(11,20,17,0.35)"
+            transform={`rotate(${l.rot})`} transition="transform 0.4s ease"
+            _hover={{ transform: 'rotate(0deg) scale(1.02)', zIndex: 5 }}
+            bgImage={`url('${img.src}')`} bgSize="cover" bgPosition={img.pos || 'center top'} role="img" aria-label={img.alt} />
+        )
+      })}
+      {badge && <Box position="absolute" left={{ base: '-8px', md: '-40px' }} bottom={{ base: '-16px', md: '-24px' }} zIndex={6}>{badge}</Box>}
+    </Box>
   )
 }
 

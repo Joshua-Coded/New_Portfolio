@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { Box, Container, Heading, Text, Flex, Grid, GridItem, SimpleGrid, Link as ChakraLink } from "@chakra-ui/react"
 import { FaArrowRight, FaBolt, FaBuilding, FaChartLine, FaCheckCircle, FaClipboardList, FaCompass, FaLeaf, FaUsers } from "react-icons/fa"
-import { CtaBig, PageHero, Reveal, SECTION_PY, Tag } from "@/components/ui"
+import { Collage, CtaBig, PageHero, RotatingBadge, Reveal, SECTION_PY, Tag } from "@/components/ui"
 
 const allProjects = [
   {
@@ -197,6 +197,20 @@ export default function Projects() {
         title="Selected"
         highlight="work."
         lead="Live platforms deployed across Africa — from agricultural data infrastructure and investment marketplaces to event systems and community platforms."
+        facts={[
+          { k: "Sectors", v: "Agri · Events · Tourism" },
+          { k: "Stack", v: "Next.js · PostgreSQL" },
+        ]}
+        visual={
+          <Collage
+            images={[
+              { src: "/projects/afsf-me-landing.png", alt: "AFSF M&E platform" },
+              { src: "/projects/idtm-hero.png", alt: "IDTM Rwanda" },
+              { src: "/projects/food-certification.png", alt: "AFSF Food Safety Certification" },
+            ]}
+            badge={<RotatingBadge text="Live across Africa • 9 platforms • " size={120} />}
+          />
+        }
         words={allProjects.map((p) => p.title)}
         aside={
           <Box textAlign={{ base: "left", md: "right" }} flexShrink={0}>

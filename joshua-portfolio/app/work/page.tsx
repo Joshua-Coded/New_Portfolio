@@ -80,6 +80,33 @@ export default function Work() {
         title="Professional"
         highlight="work."
         lead="IT Consultant at AGRA building technology products and data systems for agricultural transformation under the AFS Forum (AFSF)."
+        facts={[
+          { k: "Current", v: "AGRA · AFS Forum" },
+          { k: "Case studies", v: "6 key initiatives" },
+          { k: "Based in", v: "Kigali, Rwanda" },
+        ]}
+        visual={
+          <Box position="relative">
+            <Box rounded="3xl" overflow="hidden" h={{ base: "300px", md: "380px" }} bgImage="url('/joshua-pavilion.jpg')"
+              bgSize="cover" bgPosition="center 30%" />
+            <Box position={{ base: "relative", md: "absolute" }} mt={{ base: -16, md: 0 }} mx={{ base: 4, md: 0 }}
+              left={{ md: "-48px" }} bottom={{ md: "-40px" }} w={{ md: "330px" }}
+              bg="brand.ink" color="brand.paper" rounded="2xl" p={6} boxShadow="0 30px 70px -25px rgba(11,20,17,0.6)">
+              <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">Track record</Text>
+              {[
+                { y: "2024 – Now", t: "IT Consultant, AGRA" },
+                { y: "2024", t: "Software Eng. graduate, ALU" },
+                { y: "2022 – 24", t: "R&D projects" },
+              ].map((r, i) => (
+                <Flex key={r.t} mt={4} gap={3} align="center">
+                  <Box w={2.5} h={2.5} rounded="full" bg={i === 0 ? "brand.accent" : "whiteAlpha.400"} flexShrink={0} />
+                  <Text fontFamily="heading" fontStyle="italic" fontSize="sm" color="whiteAlpha.600" w="84px" flexShrink={0}>{r.y}</Text>
+                  <Text fontSize="sm" fontWeight="500">{r.t}</Text>
+                </Flex>
+              ))}
+            </Box>
+          </Box>
+        }
         words={caseStudies.map((c) => c.category)}
       />
 

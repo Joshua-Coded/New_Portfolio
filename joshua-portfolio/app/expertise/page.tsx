@@ -136,6 +136,31 @@ export default function Expertise() {
         title="Expertise &"
         highlight="services."
         lead="Technology, data, and M&E capabilities tailored for development organisations working across African food systems."
+        facts={[
+          { k: "Services", v: "6 core offerings" },
+          { k: "Partners", v: "AGRA, NGOs, governments" },
+          { k: "Standards", v: "OECD DAC · SDG 2 · MEAL" },
+        ]}
+        visual={
+          <Box bg="brand.ink" color="brand.paper" rounded="3xl" p={{ base: 7, md: 9 }} position="relative" overflow="hidden"
+            boxShadow="0 30px 80px -30px rgba(11,20,17,0.5)">
+            <Box position="absolute" right="-80px" top="-80px" w="240px" h="240px" rounded="full" bg="brand.accent" opacity={0.12} />
+            <Flex justify="space-between" align="center" mb={6}>
+              <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">The menu</Text>
+              <Text fontFamily="heading" fontStyle="italic" color="whiteAlpha.600">06 services</Text>
+            </Flex>
+            {services.map((s, i) => (
+              <Flex key={s.title} align="center" gap={4} py={3} borderTop="1px solid" borderColor="whiteAlpha.200">
+                <Flex w={9} h={9} rounded="full" bg={i === 0 ? "brand.accent" : "whiteAlpha.100"} color={i === 0 ? "brand.ink" : "brand.accent"}
+                  align="center" justify="center" flexShrink={0}>
+                  <Icon as={s.icon} boxSize="14px" />
+                </Flex>
+                <Text flex={1} fontFamily="heading" fontSize={{ base: "lg", md: "xl" }}>{s.title}</Text>
+                <Text fontFamily="heading" fontStyle="italic" fontSize="sm" color="whiteAlpha.500">0{i + 1}</Text>
+              </Flex>
+            ))}
+          </Box>
+        }
         words={services.map((s) => s.title)}
       />
 
