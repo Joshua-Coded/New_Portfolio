@@ -10,6 +10,7 @@ import {
   FaLinkedin,
   FaGithub,
 } from "react-icons/fa";
+import { ScrollText } from "@/components/motion";
 import { Collage, CtaBig, IconTile, PageHero, Reveal, RotatingBadge, SECTION_PY, SectionHeader } from "@/components/ui";
 
 const timeline = [
@@ -111,12 +112,8 @@ export default function About() {
             </GridItem>
 
             <GridItem>
-              <Text fontFamily="heading" fontSize={{ base: "2xl", md: "40px" }} lineHeight="1.25" letterSpacing="-0.02em" color="brand.ink">
-                Joshua Alana is an IT Consultant and Software Engineer currently at the{" "}
-                <Box as="span" fontStyle="italic" color="brand.primary">Alliance for a Green Revolution in Africa (AGRA)</Box>,
-                where he leads the development of technology products, data management systems, and monitoring &amp;
-                evaluation frameworks under the AFS Forum (AFSF) across Sub-Saharan Africa.
-              </Text>
+              <ScrollText fontFamily="heading" fontSize={{ base: "2xl", md: "40px" }} lineHeight="1.25" letterSpacing="-0.02em" color="brand.ink"
+                text="Joshua Alana is an IT Consultant and Software Engineer currently at the Alliance for a Green Revolution in Africa (AGRA), where he leads the development of technology products, data management systems, and monitoring & evaluation frameworks under the AFS Forum (AFSF) across Sub-Saharan Africa." />
 
               <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 6, md: 10 }} mt={{ base: 10, md: 14 }}>
                 <Text fontSize="md" color="gray.700" lineHeight="1.9">

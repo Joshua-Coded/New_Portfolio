@@ -3,6 +3,7 @@
 import { Box, Container, Flex, Grid, GridItem, Icon, Text, VStack } from '@chakra-ui/react'
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
 import Link from 'next/link'
+import { SlideIn } from './motion'
 
 const navLinks = [
   { href: '/about', label: 'About' },
@@ -78,15 +79,17 @@ export default function Footer() {
         </Flex>
       </Container>
 
-      {/* Oversized wordmark */}
-      <Text
-        aria-hidden
-        fontFamily="heading" fontWeight="700" whiteSpace="nowrap" textAlign="center"
-        fontSize={{ base: '22vw', md: '17vw' }} lineHeight="0.8" letterSpacing="-0.06em"
-        color="whiteAlpha.100" mt={{ base: 8, md: 10 }} mb={{ base: '-3vw', md: '-2.5vw' }} userSelect="none"
-      >
-        Joshua Alana
-      </Text>
+      {/* Oversized wordmark — slides in as you reach the bottom */}
+      <SlideIn from="-18%" mt={{ base: 8, md: 10 }} mb={{ base: '-3vw', md: '-2.5vw' }}>
+        <Text
+          aria-hidden
+          fontFamily="heading" fontWeight="700" whiteSpace="nowrap" textAlign="center"
+          fontSize={{ base: '22vw', md: '17vw' }} lineHeight="0.8" letterSpacing="-0.06em"
+          color="whiteAlpha.100" userSelect="none"
+        >
+          Joshua Alana
+        </Text>
+      </SlideIn>
     </Box>
   )
 }

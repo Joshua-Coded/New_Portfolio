@@ -21,6 +21,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { IconType } from 'react-icons'
 import { FaArrowRight } from 'react-icons/fa'
+import { VelocityMarquee } from './motion'
 
 export const C = {
   paper: '#F6F5F0',
@@ -51,10 +52,10 @@ const MotionDiv = motion(Box)
 export function Reveal({ children, delay = 0, ...rest }: BoxProps & { delay?: number }) {
   return (
     <MotionDiv
-      initial={{ y: 22 }}
-      whileInView={{ y: 0 }}
+      initial={{ y: 48, scale: 0.98 }}
+      whileInView={{ y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] } as never}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] } as never}
       {...rest}
     >
       {children}
@@ -87,11 +88,11 @@ export function WordMarquee({
   const bg = tone === 'forest' ? C.forest : tone === 'lime' ? C.lime : C.paper
   const fg = tone === 'forest' ? C.paper : C.ink
   const star = tone === 'forest' ? C.lime : C.emerald
-  const row = [...words, ...words, ...words, ...words]
+  const row = [...words, ...words]
   return (
     <Box bg={bg} overflow="hidden" py={size === 'lg' ? { base: 5, md: 7 } : 4}
       borderY={tone === 'paper' ? '1px solid' : 'none'} borderColor="brand.border">
-      <Flex w="max-content" sx={{ animation: 'marquee 50s linear infinite' }}>
+      <VelocityMarquee baseVelocity={tone === 'lime' ? 1.5 : -1.5}>
         {row.map((w, i) => (
           <Flex key={i} align="center" flexShrink={0}>
             <Text fontFamily="heading" fontStyle={i % 2 ? 'italic' : 'normal'} whiteSpace="nowrap"
@@ -102,7 +103,7 @@ export function WordMarquee({
             <Text color={star} fontSize={size === 'lg' ? '2xl' : 'lg'}>✦</Text>
           </Flex>
         ))}
-      </Flex>
+      </VelocityMarquee>
     </Box>
   )
 }

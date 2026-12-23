@@ -3,6 +3,8 @@ import { Inter, Newsreader } from 'next/font/google'
 import { Providers } from './providers'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { ScrollProgress, SmoothScroll } from '@/components/motion'
+import 'lenis/dist/lenis.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -33,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
       <body>
         <Providers>
+          <SmoothScroll />
+          <ScrollProgress />
           <Navbar />
           {children}
           <Footer />

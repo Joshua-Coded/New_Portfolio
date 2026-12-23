@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FaArrowRight, FaArrowUp } from "react-icons/fa";
 import { Box, Container, Heading, Text, Button, Flex, Grid, GridItem, SimpleGrid } from "@chakra-ui/react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { HorizontalScroll, ParallaxImage, ScrollAway, ScrollText } from "@/components/motion";
 import { CtaBig, Eyebrow, Reveal, RotatingBadge, SECTION_PY, SectionHeader, WordMarquee } from "@/components/ui";
 
 const services = [
@@ -53,6 +54,11 @@ const featured = [
   { title: "IDTM Rwanda", category: "Marketplace / Travel", image: "/projects/idtm-hero.png" },
   { title: "AFSF Community of Practice", category: "Community Platform", image: "/projects/thematic-platform.png" },
   { title: "Africa Food Systems Forum 2026", category: "Event Platform", image: "/projects/event-registration.png.png" },
+  { title: "AFSF Food Safety Certification", category: "Certification Platform", image: "/projects/food-certification.png" },
+  { title: "African Food Systems DealRoom", category: "FinTech / Investment", image: "/projects/deal-room-hero.png" },
+  { title: "HavenBridge Development", category: "Property Development", image: "/projects/haven-bridge.png" },
+  { title: "Zana", category: "Task Marketplace", image: "/projects/zana-hero.png" },
+  { title: "Swift Trading Services", category: "Corporate Platform", image: "/projects/swift-trading.png" },
 ];
 
 const tools = ["Python", "Next.js", "PostgreSQL", "Power BI", "KoboToolbox", "DHIS2", "ODK", "Docker", "AWS", "TypeScript"];
@@ -84,7 +90,7 @@ export default function Home() {
           </Flex>
 
           <Grid templateColumns={{ base: "1fr", lg: "1.35fr 0.65fr" }} gap={{ base: 12, lg: 12 }} alignItems="end">
-            <GridItem>
+            <GridItem as={ScrollAway} distance={90}>
               <Box display={{ base: "block", lg: "none" }} mb={6}><Eyebrow index="01" label="IT Consultant · AGRA" /></Box>
               <Heading
                 as="h1"
@@ -124,7 +130,7 @@ export default function Home() {
 
             <GridItem position="relative" order={{ base: -1, lg: 0 }}>
               <Box position="relative" rounded="3xl" overflow="hidden" h={{ base: "440px", md: "560px" }} bg="brand.mint">
-                <Box position="absolute" top={0} left={0} right={0} bottom="104px" bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center top" />
+                <Box position="absolute" top={0} left={0} right={0} bottom="104px"><ParallaxImage src="/joshua-pavilion.jpg" pos="center top" alt="Joshua at the UAE–Africa Pavilion" /></Box>
                 <Flex position="absolute" left={0} right={0} bottom={0} h="104px" bg="brand.ink" direction="column" justify="center" px={6} color="white">
                   <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">
                     Africa Food Systems Forum
@@ -204,8 +210,8 @@ export default function Home() {
               </Flex>
             </GridItem>
 
-            <GridItem area="d" rounded="3xl" overflow="hidden" position="relative" minH="220px"
-              bgImage="url('/Joshua_Alana.jpg')" bgSize="cover" bgPosition="center 25%">
+            <GridItem area="d" rounded="3xl" overflow="hidden" position="relative" minH="220px">
+              <ParallaxImage src="/Joshua_Alana.jpg" pos="center 25%" alt="Joshua Alana" />
               <Box position="absolute" inset={0} bgGradient="linear(to-r, rgba(11,20,17,0.75), transparent 70%)" />
               <Box position="absolute" left={8} bottom={7} color="white">
                 <Text fontFamily="heading" fontSize="2xl">Joshua Alana</Text>
@@ -222,9 +228,8 @@ export default function Home() {
 
             <GridItem area="f" bg="brand.ink" color="brand.paper" rounded="3xl" p={{ base: 8, md: 10 }}
               display="flex" flexDirection="column" justifyContent="center">
-              <Text fontFamily="heading" fontStyle="italic" fontSize={{ base: "xl", md: "3xl" }} lineHeight="1.35">
-                &ldquo;Technology that does not serve people and communities is just expensive noise.&rdquo;
-              </Text>
+              <ScrollText fontFamily="heading" fontStyle="italic" fontSize={{ base: "xl", md: "3xl" }} lineHeight="1.35"
+                text="“Technology that does not serve people and communities is just expensive noise.”" />
               <Text mt={4} fontSize="sm" fontWeight="600" color="brand.accent">— Joshua Alana</Text>
             </GridItem>
           </Grid>
@@ -268,47 +273,84 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* ── SELECTED WORK (asymmetric showcase) ─────────────────── */}
-      <Box py={SECTION_PY} bg="brand.paper">
+      {/* ── SELECTED WORK ──────────────────────────────────────── */}
+      {/* Desktop: pinned gallery — vertical scroll drives horizontal travel */}
+      <Box bg="brand.paper" display={{ base: "none", lg: "block" }}>
+        <HorizontalScroll
+          header={
+            <Container maxW="container.xl" mb={10}>
+              <SectionHeader
+                index="04" eyebrow="Selected work" mb={0}
+                title={<>9 platforms, <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">live across Africa.</Box></>}
+                action={{ label: "All projects", href: "/projects" }}
+              />
+            </Container>
+          }
+        >
+          <Flex gap={8} pl="max(16px, calc((100vw - 1280px) / 2 + 16px))" pr="10vw" align="flex-start">
+            {featured.map((p, i) => (
+              <Box key={p.title} as={Link} href="/projects" role="group" display="block" flexShrink={0}
+                w={i % 3 === 0 ? "min(620px, 46vw)" : "min(460px, 36vw)"} mt={i % 2 ? "48px" : 0}>
+                <Box position="relative" rounded="3xl" overflow="hidden" bg="brand.mint" h="min(44vh, 420px)">
+                  <Box position="absolute" inset={0} transition="transform 0.6s ease" _groupHover={{ transform: "scale(1.05)" }}>
+                    <Image src={p.image} alt={p.title} fill sizes="620px" style={{ objectFit: "cover", objectPosition: "top" }} />
+                  </Box>
+                  <Flex position="absolute" bottom={5} right={5} w={12} h={12} rounded="full" bg="brand.accent" color="brand.ink"
+                    align="center" justify="center" opacity={0} transform="scale(0.6)" transition="all 0.3s"
+                    _groupHover={{ opacity: 1, transform: "scale(1) rotate(-45deg)" }}>
+                    <FaArrowRight size={14} />
+                  </Flex>
+                </Box>
+                <Flex mt={4} justify="space-between" align="flex-start" gap={4}>
+                  <Box>
+                    <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.primary">{p.category}</Text>
+                    <Heading as="h3" mt={1} fontSize="2xl" fontWeight="600" letterSpacing="-0.03em" color="brand.ink">{p.title}</Heading>
+                  </Box>
+                  <Text fontFamily="heading" fontStyle="italic" fontSize="xl" color="gray.400">0{i + 1}</Text>
+                </Flex>
+              </Box>
+            ))}
+            <Flex as={Link} href="/projects" flexShrink={0} w="min(360px, 30vw)" h="min(44vh, 420px)" rounded="3xl" bg="brand.ink"
+              color="brand.paper" direction="column" justify="space-between" p={10} role="group" _hover={{ bg: "brand.forest" }} transition="background 0.3s">
+              <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">The full archive</Text>
+              <Box>
+                <Heading as="h3" fontSize="48px" fontWeight="700" letterSpacing="-0.04em" lineHeight="1">
+                  See every <Box as="span" fontStyle="italic" fontWeight="500" color="brand.accent">project</Box>
+                </Heading>
+                <Flex mt={8} w={14} h={14} rounded="full" bg="brand.accent" color="brand.ink" align="center" justify="center"
+                  transition="transform 0.3s" _groupHover={{ transform: "rotate(-45deg)" }}>
+                  <FaArrowRight size={16} />
+                </Flex>
+              </Box>
+            </Flex>
+          </Flex>
+        </HorizontalScroll>
+      </Box>
+
+      {/* Mobile / tablet: swipeable snap carousel */}
+      <Box py={SECTION_PY} bg="brand.paper" display={{ base: "block", lg: "none" }}>
         <Container maxW="container.xl">
           <SectionHeader
-            index="04"
-            eyebrow="Selected work"
+            index="04" eyebrow="Selected work"
             title={<>9 platforms, <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">live across Africa.</Box></>}
             action={{ label: "All projects", href: "/projects" }}
           />
-          <Grid templateColumns={{ base: "1fr", lg: "7fr 5fr" }} columnGap={8} rowGap={{ base: 10, lg: 14 }}>
-            {featured.map((p, i) => {
-              const big = i === 0 || i === 3;
-              return (
-                <GridItem key={p.title} alignSelf={i % 2 ? "end" : "start"}>
-                  <Reveal delay={(i % 2) * 0.08}>
-                    <Box as={Link} href="/projects" display="block" role="group">
-                      <Box position="relative" rounded="3xl" overflow="hidden" bg="brand.mint"
-                        h={{ base: "260px", md: big ? "460px" : "340px" }}>
-                        <Box position="absolute" inset={0} transition="transform 0.6s ease" _groupHover={{ transform: "scale(1.04)" }}>
-                          <Image src={p.image} alt={p.title} fill sizes="(max-width: 1024px) 100vw, 60vw"
-                            style={{ objectFit: "cover", objectPosition: "top" }} />
-                        </Box>
-                      </Box>
-                      <Flex mt={5} justify="space-between" align="flex-start" gap={4}>
-                        <Box>
-                          <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.primary">
-                            {p.category}
-                          </Text>
-                          <Heading as="h3" mt={2} fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink">
-                            {p.title}
-                          </Heading>
-                        </Box>
-                        <Text fontFamily="heading" fontStyle="italic" fontSize="xl" color="gray.400">0{i + 1}</Text>
-                      </Flex>
-                    </Box>
-                  </Reveal>
-                </GridItem>
-              );
-            })}
-          </Grid>
         </Container>
+        <Flex gap={4} overflowX="auto" px={4} pb={4}
+          sx={{ scrollSnapType: "x mandatory", scrollPaddingLeft: "16px", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
+          {featured.map((p, i) => (
+            <Box key={p.title} as={Link} href="/projects" flexShrink={0} w="82vw" maxW="420px" sx={{ scrollSnapAlign: "start" }}>
+              <Box position="relative" rounded="2xl" overflow="hidden" bg="brand.mint" h="240px">
+                <Image src={p.image} alt={p.title} fill sizes="82vw" style={{ objectFit: "cover", objectPosition: "top" }} />
+              </Box>
+              <Text mt={4} fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.primary">
+                0{i + 1} · {p.category}
+              </Text>
+              <Heading as="h3" mt={1} fontSize="xl" fontWeight="600" letterSpacing="-0.02em" color="brand.ink">{p.title}</Heading>
+            </Box>
+          ))}
+        </Flex>
+        <Text textAlign="center" mt={4} fontSize="xs" color="gray.500" letterSpacing="0.1em">SWIPE →</Text>
       </Box>
 
       {/* ── PROCESS ──────────────────────────────────────────────── */}
