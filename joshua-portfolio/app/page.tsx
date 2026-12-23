@@ -73,9 +73,9 @@ export default function Home() {
   return (
     <Box>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <Box bg="brand.paper" pt={{ base: 28, md: 36 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
+      <Box bg="brand.paper" pt={{ base: 24, md: 36 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
         <Container maxW="container.xl">
-          <Flex justify="space-between" align="center" mb={{ base: 8, md: 12 }}>
+          <Flex justify="space-between" align="center" mb={{ base: 8, md: 12 }} display={{ base: "none", lg: "flex" }}>
             <Eyebrow index="01" label="IT Consultant · AGRA" />
             <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
               <Box w={2} h={2} rounded="full" bg="brand.status" />
@@ -85,6 +85,7 @@ export default function Home() {
 
           <Grid templateColumns={{ base: "1fr", lg: "1.35fr 0.65fr" }} gap={{ base: 12, lg: 12 }} alignItems="end">
             <GridItem>
+              <Box display={{ base: "block", lg: "none" }} mb={6}><Eyebrow index="01" label="IT Consultant · AGRA" /></Box>
               <Heading
                 as="h1"
                 fontSize={{ base: "60px", md: "104px", xl: "128px" }}
@@ -121,8 +122,8 @@ export default function Home() {
               </Flex>
             </GridItem>
 
-            <GridItem position="relative">
-              <Box position="relative" rounded="3xl" overflow="hidden" h={{ base: "460px", md: "560px" }} bg="brand.mint">
+            <GridItem position="relative" order={{ base: -1, lg: 0 }}>
+              <Box position="relative" rounded="3xl" overflow="hidden" h={{ base: "440px", md: "560px" }} bg="brand.mint">
                 <Box position="absolute" top={0} left={0} right={0} bottom="104px" bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center top" />
                 <Flex position="absolute" left={0} right={0} bottom={0} h="104px" bg="brand.ink" direction="column" justify="center" px={6} color="white">
                   <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">
@@ -133,7 +134,7 @@ export default function Home() {
                   </Text>
                 </Flex>
               </Box>
-              <Box position="absolute" top={{ base: "-36px", md: "-48px" }} left={{ base: "-12px", md: "-56px" }}>
+              <Box position="absolute" top={{ base: "-28px", lg: "-48px" }} right={{ base: "-6px", lg: "auto" }} left={{ base: "auto", lg: "-56px" }}>
                 <RotatingBadge text="Available for engagements • Kigali • " size={128} center={<FaArrowUp style={{ transform: "rotate(45deg)" }} />} />
               </Box>
             </GridItem>

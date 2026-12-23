@@ -153,7 +153,7 @@ export function PageHero({
               </Heading>
               <Text mt={{ base: 8, md: 10 }} fontSize={{ base: 'lg', md: 'xl' }} color="gray.700" lineHeight="1.65" maxW="560px">{lead}</Text>
             </Box>
-            {visual && <Box position="relative">{visual}</Box>}
+            {visual && <Box position="relative" order={{ base: -1, lg: 0 }} mt={{ base: 4, lg: 0 }}>{visual}</Box>}
           </Grid>
           {(facts || aside) && (
             <Flex mt={{ base: 12, md: 16 }} borderTop="1px solid" borderColor="brand.ink"
