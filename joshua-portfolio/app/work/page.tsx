@@ -84,29 +84,30 @@ export default function Work() {
       <Box py={SECTION_PY} bg="#F5F7F6">
         <Container maxW="container.xl">
           <Box {...cardStyle} p={{ base: 7, md: 12 }} _hover={undefined}>
-            <Grid templateColumns={{ base: "1fr", lg: "320px 1fr" }} gap={{ base: 8, lg: 16 }}>
-              <GridItem>
+            <Flex
+              direction={{ base: "column", md: "row" }} justify="space-between" align={{ base: "flex-start", md: "flex-end" }}
+              gap={4} pb={8} borderBottom="1px solid" borderColor="brand.border"
+            >
+              <Box>
                 <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="widest" textTransform="uppercase">
                   AGRA — Alliance for a Green Revolution in Africa
                 </Text>
-                <Heading as="h2" mt={4} fontSize={{ base: "3xl", md: "4xl" }} fontWeight="800" color="gray.900" letterSpacing="-0.03em">
+                <Heading as="h2" mt={3} fontSize={{ base: "3xl", md: "4xl" }} fontWeight="800" color="gray.900" letterSpacing="-0.03em">
                   IT Consultant
                 </Heading>
-                <Text mt={3} fontSize="md" color="gray.500">2024 – Present · Kigali, Rwanda</Text>
-              </GridItem>
-              <GridItem>
-                <SimpleGrid columns={{ base: 1, md: 2 }} spacingX={10} spacingY={5}>
-                  {responsibilities.map((item) => (
-                    <Flex key={item} gap={3} align="flex-start">
-                      <Flex mt={1} w={5} h={5} rounded="full" bg="#ECFDF5" align="center" justify="center" flexShrink={0}>
-                        <Icon as={FaCheck} boxSize={2.5} color="brand.primary" />
-                      </Flex>
-                      <Text fontSize="md" color="gray.700" lineHeight="1.7">{item}</Text>
-                    </Flex>
-                  ))}
-                </SimpleGrid>
-              </GridItem>
-            </Grid>
+              </Box>
+              <Text fontSize="md" color="gray.500" fontWeight="500">2024 – Present · Kigali, Rwanda</Text>
+            </Flex>
+            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacingX={10} spacingY={6} pt={8}>
+              {responsibilities.map((item) => (
+                <Flex key={item} gap={3} align="flex-start">
+                  <Flex mt={1} w={5} h={5} rounded="full" bg="#ECFDF5" align="center" justify="center" flexShrink={0}>
+                    <Icon as={FaCheck} boxSize={2.5} color="brand.primary" />
+                  </Flex>
+                  <Text fontSize="md" color="gray.700" lineHeight="1.7">{item}</Text>
+                </Flex>
+              ))}
+            </SimpleGrid>
           </Box>
         </Container>
       </Box>

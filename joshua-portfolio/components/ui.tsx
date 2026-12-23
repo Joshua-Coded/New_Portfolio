@@ -3,7 +3,7 @@
 // Shared design-system pieces. Every page uses these so section headings,
 // cards and calls-to-action look identical across the site.
 
-import { Box, Button, Container, Heading, HStack, Text, VStack, BoxProps, Flex, Icon, SimpleGrid } from '@chakra-ui/react'
+import { Box, Button, Container, Heading, HStack, Text, VStack, BoxProps, Flex, Icon, SimpleGrid, Grid } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import type { IconType } from 'react-icons'
 import { AnimatedCounter } from '@/components/AnimatedCounter'
@@ -51,49 +51,83 @@ export const cardStyle: BoxProps = {
   },
 }
 
-/** Eyebrow + title + optional lead. The only section-heading style. */
+/**
+ * Eyebrow + title + optional lead and action link. The only section-heading style.
+ * Left-aligned headers use a two-column layout on desktop: title on the left,
+ * lead + action on the right, sharing a bottom baseline, so no space is wasted.
+ */
 export function SectionHeader({
   eyebrow,
   title,
   lead,
+  action,
   align = 'left',
   dark = false,
-  mb = { base: 10, md: 14 },
+  mb = { base: 10, md: 16 },
 }: {
   eyebrow: string
   title: ReactNode
   lead?: ReactNode
+  action?: { label: string; href: string }
   align?: 'left' | 'center'
   dark?: boolean
   mb?: BoxProps['mb']
 }) {
+  const eyebrowEl = (
+    <Text
+      fontSize="xs" fontWeight="700" letterSpacing="widest" textTransform="uppercase" mb={4}
+      color={dark ? 'brand.primaryTint' : 'brand.primary'}
+    >
+      {eyebrow}
+    </Text>
+  )
+  const titleEl = (
+    <Heading
+      as="h2" fontSize={{ base: '3xl', md: '44px' }} fontWeight="800" letterSpacing="-0.03em" lineHeight="1.1"
+      color={dark ? 'white' : 'gray.900'}
+    >
+      {title}
+    </Heading>
+  )
+  const actionEl = action && (
+    <Flex
+      as={Link} href={action.href} display="inline-flex" alignItems="center" gap={2}
+      mt={lead ? 5 : 0} fontSize="sm" fontWeight="600" color="brand.primary"
+      _hover={{ gap: 3 }} transition="gap 0.15s"
+    >
+      {action.label} <FaArrowRight size={11} />
+    </Flex>
+  )
+
+  if (align === 'center') {
+    return (
+      <Box textAlign="center" mb={mb} maxW="640px" mx="auto">
+        {eyebrowEl}
+        {titleEl}
+        {lead && <Text mt={5} fontSize="md" lineHeight="1.8" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
+        {actionEl && <Box mt={2}>{actionEl}</Box>}
+      </Box>
+    )
+  }
+
   return (
-    <Box textAlign={align} mb={mb} maxW={align === 'center' ? '640px' : undefined} mx={align === 'center' ? 'auto' : undefined}>
-      <Text
-        fontSize="xs" fontWeight="700" letterSpacing="widest" textTransform="uppercase" mb={4}
-        color={dark ? 'brand.primaryTint' : 'brand.primary'}
-      >
-        {eyebrow}
-      </Text>
-      <Heading
-        as="h2"
-        fontSize={{ base: '3xl', md: '44px' }}
-        fontWeight="800"
-        letterSpacing="-0.03em"
-        lineHeight="1.1"
-        color={dark ? 'white' : 'gray.900'}
-      >
-        {title}
-      </Heading>
-      {lead && (
-        <Text
-          mt={5} fontSize="md" lineHeight="1.8" maxW="560px" mx={align === 'center' ? 'auto' : undefined}
-          color={dark ? 'gray.400' : 'gray.500'}
-        >
-          {lead}
-        </Text>
+    <Grid
+      mb={mb}
+      templateColumns={{ base: '1fr', lg: lead || action ? '1fr 1fr' : '1fr' }}
+      gap={{ base: 5, lg: 16 }}
+      alignItems="end"
+    >
+      <Box>
+        {eyebrowEl}
+        {titleEl}
+      </Box>
+      {(lead || action) && (
+        <Box maxW="520px" justifySelf={{ lg: 'end' }} w="full">
+          {lead && <Text fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
+          {actionEl}
+        </Box>
       )}
-    </Box>
+    </Grid>
   )
 }
 

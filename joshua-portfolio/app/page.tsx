@@ -118,7 +118,7 @@ export default function Home() {
       <Box position="relative" bg={heroBase} pt={{ base: 28, md: 40 }} pb={{ base: 16, md: 24 }} overflow="hidden">
         <HeroTexture />
         <Container maxW="container.xl" position="relative">
-          <Grid templateColumns={{ base: "1fr", lg: "1fr 440px" }} gap={{ base: 12, lg: 16 }} alignItems="center">
+          <Grid templateColumns={{ base: "1fr", lg: "1fr 400px" }} gap={{ base: 12, lg: 16 }} alignItems="center">
             <GridItem>
               <Flex align="center" gap={2} mb={7}>
                 <Box w={2} h={2} rounded="full" bg="brand.status" />
@@ -128,7 +128,7 @@ export default function Home() {
               </Flex>
               <Heading
                 as="h1"
-                fontSize={{ base: "44px", md: "64px", lg: "72px" }}
+                fontSize={{ base: "44px", md: "54px", xl: "60px" }}
                 fontWeight="800"
                 color="gray.900"
                 lineHeight="1.02"
@@ -137,7 +137,8 @@ export default function Home() {
                 Building{" "}
                 <Box as="span" color="brand.primary" fontStyle="italic">
                   Technology
-                </Box>{" "}
+                </Box>
+                <Box as="br" display={{ base: "none", md: "block" }} />{" "}
                 for Development Impact
               </Heading>
               <Text mt={7} fontSize={{ base: "lg", md: "xl" }} color="gray.600" maxW="540px" lineHeight="1.7">
@@ -177,12 +178,12 @@ export default function Home() {
               ))}
               <Box
                 position="relative" rounded="3xl" overflow="hidden"
-                h={{ base: "420px", md: "500px" }}
+                h={{ base: "420px", md: "450px" }}
                 boxShadow="0 30px 70px rgba(4,120,87,0.18), 0 10px 24px rgba(17,24,39,0.08)"
               >
                 <Box
                   position="absolute" top={0} left={0} right={0} bottom="96px"
-                  bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center 4%"
+                  bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center top"
                 />
                 <Flex
                   position="absolute" left={0} right={0} bottom={0} h="96px"
@@ -191,7 +192,7 @@ export default function Home() {
                   <Text fontSize="xs" fontWeight="700" color="brand.accent" letterSpacing="widest" textTransform="uppercase" mb={1}>
                     Africa Food Systems Forum
                   </Text>
-                  <Text fontFamily="heading" fontSize="lg" color="white" lineHeight="1.3">
+                  <Text fontFamily="heading" fontSize="md" color="white" lineHeight="1.3">
                     UAE–Africa Pavilion, Global Food Week 2026
                   </Text>
                 </Flex>
@@ -208,20 +209,12 @@ export default function Home() {
       {/* ── SERVICES ─────────────────────────────────────────────── */}
       <Box py={SECTION_PY} bg="#EAF3EE">
         <Container maxW="container.xl">
-          <Flex justify="space-between" align={{ base: "flex-start", md: "flex-end" }} direction={{ base: "column", md: "row" }} gap={6}>
-            <SectionHeader
-              eyebrow="Services"
-              title="How I Help Organisations"
-              lead="Practical technology and data solutions for development programmes across Africa."
-            />
-            <ChakraLink
-              as={Link} href="/expertise" display={{ base: "none", md: "inline-flex" }} alignItems="center" gap={2}
-              mb={14} fontSize="sm" fontWeight="600" color="brand.primary" flexShrink={0}
-              _hover={{ textDecoration: "none", gap: 3 }} transition="gap 0.15s"
-            >
-              All services <FaArrowRight size={11} />
-            </ChakraLink>
-          </Flex>
+          <SectionHeader
+            eyebrow="Services"
+            title="How I Help Organisations"
+            lead="Practical technology and data solutions for development programmes across Africa."
+            action={{ label: "All services", href: "/expertise" }}
+          />
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.05} {...cardStyle} p={{ base: 7, md: 9 }}>
@@ -267,20 +260,12 @@ export default function Home() {
       {/* ── FEATURED PROJECTS ───────────────────────────────────── */}
       <Box py={SECTION_PY} bg="#EAF3EE">
         <Container maxW="container.xl">
-          <Flex justify="space-between" align={{ base: "flex-start", md: "flex-end" }} direction={{ base: "column", md: "row" }} gap={6}>
-            <SectionHeader
-              eyebrow="Live Platforms"
-              title="9 Deployed Projects"
-              lead="A selection of platforms built for organisations across Africa."
-            />
-            <ChakraLink
-              as={Link} href="/projects" display="inline-flex" alignItems="center" gap={2}
-              mb={{ base: 8, md: 14 }} fontSize="sm" fontWeight="600" color="brand.primary" flexShrink={0}
-              _hover={{ textDecoration: "none", gap: 3 }} transition="gap 0.15s"
-            >
-              View all projects <FaArrowRight size={11} />
-            </ChakraLink>
-          </Flex>
+          <SectionHeader
+            eyebrow="Live Platforms"
+            title="9 Deployed Projects"
+            lead="A selection of platforms built for organisations across Africa."
+            action={{ label: "View all projects", href: "/projects" }}
+          />
           <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
             {featuredProjects.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.06}>

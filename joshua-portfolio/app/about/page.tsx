@@ -30,7 +30,6 @@ import {
   Reveal,
   SECTION_PY,
   SectionHeader,
-  StatsStrip,
   Tag,
   cardStyle,
 } from "@/components/ui";
@@ -69,12 +68,6 @@ const skills = [
   { category: "Infrastructure", items: ["Next.js", "Node.js", "Docker", "AWS", "Git", "CI/CD"], icon: FaServer },
 ];
 
-const impactStats = [
-  { to: 9, suffix: "", label: "Deployed Platforms" },
-  { to: 118, suffix: "+", label: "Countries Reached" },
-  { to: 6000, suffix: "+", label: "Expected Attendees" },
-  { to: 200, suffix: "+", label: "Certified Members" },
-];
 
 const profileDetails = [
   { icon: FaMapMarkerAlt, label: "Location", value: "Kigali, Rwanda" },
@@ -187,8 +180,6 @@ export default function About() {
           </Grid>
         </Container>
       </Box>
-
-      <StatsStrip stats={impactStats} />
 
       {/* ── JOURNEY ──────────────────────────────────────────────── */}
       <Box py={SECTION_PY} bg="#EAF3EE">
