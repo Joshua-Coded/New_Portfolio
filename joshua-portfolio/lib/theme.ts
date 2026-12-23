@@ -8,35 +8,35 @@ const config = {
 const theme = extendTheme({
   config,
   colors: {
-    // "Food Systems" — drawn from the Africa Food Systems Forum logo in the
-    // hero photo: forest green primary, harvest red secondary, orange and
-    // gold arcs as warm accents, deep slate-green dark surface.
+    // "Modern emerald" — one brand hue (emerald) on white, charcoal text and
+    // dark surfaces. secondary/accent stay as emerald shades on purpose so the
+    // site never mixes in other hues.
     brand: {
-      primary: '#477534',      // forest green — CTAs, hero emphasis word, links
-      primaryDark: '#3A6129',  // gradient/hover start, or accent text on light bg
-      primaryLight: '#5E8E45', // gradient/hover end, lighter tint
-      primaryTint: '#A9C98A',  // light green for text/icons on dark surfaces
-      secondary: '#B8453A',    // harvest red — secondary accent
-      secondaryDark: '#963629',
-      secondaryLight: '#D9893F', // logo orange — warm end of brand gradients
-      accent: '#E0A93A',       // logo gold — highlights on dark surfaces
-      navy: '#1E2D26',         // deep slate-green dark surface (logo wordmark)
-      navyLight: '#2A3B33',
-      surface: '#F8F7F4',      // warm off-white base
-      muted: '#5F625B',        // muted text
-      border: '#E3DCCF',       // warm border/divider
-      status: '#7FA33E',       // leaf green — "available" status dot only
+      primary: '#047857',      // forest green — CTAs, hero emphasis word, links
+      primaryDark: '#065F46',  // gradient/hover start, or accent text on light bg
+      primaryLight: '#047857', // gradient/hover end, lighter tint
+      primaryTint: '#6EE7B7',  // light green for text/icons on dark surfaces
+      secondary: '#047857',    // harvest red — secondary accent
+      secondaryDark: '#065F46',
+      secondaryLight: '#10B981', // logo orange — warm end of brand gradients
+      accent: '#34D399',       // logo gold — highlights on dark surfaces
+      navy: '#111827',         // deep slate-green dark surface (logo wordmark)
+      navyLight: '#1F2937',
+      surface: '#F9FAFB',      // warm off-white base
+      muted: '#4B5563',        // muted text
+      border: '#E5E7EB',       // warm border/divider
+      status: '#10B981',       // leaf green — "available" status dot only
     },
   },
   styles: {
     global: {
       body: {
-        bg: '#F8F7F4',
-        color: '#211B16',
+        bg: '#F5F7F6',
+        color: '#111827',
         fontFamily: `var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
       },
       '*::selection': {
-        bg: '#477534',
+        bg: '#047857',
         color: 'white',
       },
     },
@@ -59,10 +59,10 @@ const theme = extendTheme({
         outline: {
           field: {
             borderRadius: '8px',
-            borderColor: '#E3DCCF',
+            borderColor: '#E5E7EB',
             bg: 'white',
-            _hover: { borderColor: '#477534' },
-            _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
+            _hover: { borderColor: '#047857' },
+            _focus: { borderColor: '#047857', boxShadow: '0 0 0 1px #047857' },
           },
         },
       },
@@ -71,10 +71,10 @@ const theme = extendTheme({
       variants: {
         outline: {
           borderRadius: '8px',
-          borderColor: '#E3DCCF',
+          borderColor: '#E5E7EB',
           bg: 'white',
-          _hover: { borderColor: '#477534' },
-          _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
+          _hover: { borderColor: '#047857' },
+          _focus: { borderColor: '#047857', boxShadow: '0 0 0 1px #047857' },
         },
       },
     },
@@ -83,10 +83,10 @@ const theme = extendTheme({
         outline: {
           field: {
             borderRadius: '8px',
-            borderColor: '#E3DCCF',
+            borderColor: '#E5E7EB',
             bg: 'white',
-            _hover: { borderColor: '#477534' },
-            _focus: { borderColor: '#477534', boxShadow: '0 0 0 1px #477534' },
+            _hover: { borderColor: '#047857' },
+            _focus: { borderColor: '#047857', boxShadow: '0 0 0 1px #047857' },
           },
         },
       },

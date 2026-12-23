@@ -10,7 +10,9 @@ interface AnimatedCounterProps {
 }
 
 export function AnimatedCounter({ to, suffix = '', prefix = '', duration = 1.8 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0)
+  // Start at the final value so the real number shows even if the
+  // count-up animation never runs (slow JS, screenshots, crawlers).
+  const [count, setCount] = useState(to)
   const ref = useRef<HTMLSpanElement | null>(null)
   const isInView = useInView(ref as React.RefObject<Element>, { once: true, margin: '-80px' })
 
@@ -20,7 +22,7 @@ export function AnimatedCounter({ to, suffix = '', prefix = '', duration = 1.8 }
     const totalDuration = duration * 1000
     const animate = (currentTime: number) => {
       const elapsed = currentTime - startTime
-      const progress = Math.min(elapsed / totalDuration, 1)
+      const progress = Math.min(Math.max(elapsed / totalDuration, 0), 1)
       const eased = 1 - Math.pow(1 - progress, 3)
       setCount(Math.round(eased * to))
       if (progress < 1) requestAnimationFrame(animate)

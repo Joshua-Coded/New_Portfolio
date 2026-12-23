@@ -1,55 +1,18 @@
-'use client'
+"use client"
 
-import Image from 'next/image'
-import {
-  Box,
-  Container,
-  Heading,
-  Text,
-  Flex,
-  Icon,
-  Link as ChakraLink,
-  Badge,
-  Grid,
-  GridItem,
-  VStack,
-} from '@chakra-ui/react'
-import {
-  FaExternalLinkAlt,
-  FaUsers,
-  FaCheckCircle,
-  FaChartLine,
-  FaClipboardList,
-  FaBuilding,
-  FaLeaf,
-  FaGraduationCap,
-  FaCompass,
-  FaBolt,
-} from 'react-icons/fa'
-import { motion } from 'framer-motion'
-
-const MotionBox = motion(Box)
-const MotionFlex = motion(Flex)
-const MotionVStack = motion(VStack)
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-}
-
-const stagger = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-}
+import Image from "next/image"
+import { Box, Container, Heading, Text, Flex, Grid, GridItem, SimpleGrid, Link as ChakraLink } from "@chakra-ui/react"
+import { FaArrowRight, FaBolt, FaBuilding, FaChartLine, FaCheckCircle, FaClipboardList, FaCompass, FaLeaf, FaUsers } from "react-icons/fa"
+import { CtaBanner, PageHero, Reveal, SECTION_PY, Tag } from "@/components/ui"
 
 const allProjects = [
   {
     id: 1,
     icon: FaChartLine,
     category: 'M&E / Data Systems',
-    accent: '#2563eb',
-    gradientFrom: '#1e3a8a',
-    gradientTo: '#2563eb',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'AFSF Monitoring & Evaluation Platform',
     subtitle: 'CAADP-Aligned Commitment Tracking — AFS Forum',
     description:
@@ -67,9 +30,9 @@ const allProjects = [
     id: 2,
     icon: FaCompass,
     category: 'Marketplace / Travel',
-    accent: '#059669',
-    gradientFrom: '#052e16',
-    gradientTo: '#059669',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'IDTM Rwanda',
     subtitle: 'Local Tourism Marketplace',
     description:
@@ -87,9 +50,9 @@ const allProjects = [
     id: 3,
     icon: FaUsers,
     category: 'Community Platform',
-    accent: '#16a34a',
-    gradientFrom: '#14532d',
-    gradientTo: '#16a34a',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'AFSF Community of Practice',
     subtitle: "Thematic Platforms for Africa's Food Systems",
     description:
@@ -107,9 +70,9 @@ const allProjects = [
     id: 4,
     icon: FaClipboardList,
     category: 'Event Platform',
-    accent: '#7C3AED',
-    gradientFrom: '#4c1d95',
-    gradientTo: '#7c3aed',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'Africa Food Systems Forum 2026',
     subtitle: 'Event Registration System',
     description:
@@ -127,9 +90,9 @@ const allProjects = [
     id: 5,
     icon: FaLeaf,
     category: 'Certification Platform',
-    accent: '#D97706',
-    gradientFrom: '#78350f',
-    gradientTo: '#d97706',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'AFSF Food Safety Certification',
     subtitle: 'Certification Made Simple',
     description:
@@ -147,9 +110,9 @@ const allProjects = [
     id: 6,
     icon: FaBuilding,
     category: 'Property Development',
-    accent: '#b45309',
-    gradientFrom: '#102a43',
-    gradientTo: '#243b53',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'HavenBridge Development',
     subtitle: 'Building Communities. Delivering Impact.',
     description:
@@ -167,9 +130,9 @@ const allProjects = [
     id: 7,
     icon: FaChartLine,
     category: 'FinTech / Investment',
-    accent: '#0D9488',
-    gradientFrom: '#134e4a',
-    gradientTo: '#0d9488',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'African Food Systems DealRoom',
     subtitle: 'Connecting MSMEs and Investors Through AI & Blockchain',
     description:
@@ -187,9 +150,9 @@ const allProjects = [
     id: 8,
     icon: FaBolt,
     category: 'Task Marketplace',
-    accent: '#EA580C',
-    gradientFrom: '#1e1b4b',
-    gradientTo: '#4338ca',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'Zana',
     subtitle: "Africa's Short-Task Marketplace",
     description:
@@ -207,9 +170,9 @@ const allProjects = [
     id: 9,
     icon: FaCheckCircle,
     category: 'Corporate Platform',
-    accent: '#DC2626',
-    gradientFrom: '#1a0a0a',
-    gradientTo: '#7f1d1d',
+    accent: '#047857',
+    gradientFrom: '#022C22',
+    gradientTo: '#047857',
     title: 'Swift Trading Services',
     subtitle: 'Telecommunications Excellence — Rwanda & Africa',
     description:
@@ -227,273 +190,95 @@ const allProjects = [
 
 export default function Projects() {
   return (
-    <Box minH="100vh" bg="#F8F7F4">
+    <Box>
+      <PageHero
+        eyebrow="Selected Work"
+        title="Projects"
+        lead="Live platforms deployed across Africa — from agricultural data infrastructure and investment marketplaces to event systems and community platforms."
+        aside={
+          <Box textAlign={{ base: "left", md: "right" }} flexShrink={0}>
+            <Text fontFamily="heading" fontSize={{ base: "5xl", md: "72px" }} fontWeight="600" color="gray.900" letterSpacing="-0.03em" lineHeight="1">
+              {allProjects.length}
+            </Text>
+            <Text mt={2} fontSize="sm" color="gray.500" fontWeight="500">Live Platforms</Text>
+          </Box>
+        }
+      />
 
-      {/* HERO */}
-      <Box
-        position="relative"
-        bg="#F8F7F4"
-        pt={{ base: 32, md: 40 }}
-        pb={{ base: 16, md: 20 }}
-        overflow="hidden"
-      >
-        <Box
-          position="absolute" inset={0}
-          bgImage="radial-gradient(ellipse 70% 50% at 50% 0%, rgba(71,117,52,0.08) 0%, transparent 65%)"
-          pointerEvents="none"
-        />
-        <Box
-          position="absolute" inset={0}
-          bgImage="linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px),
-                   linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px)"
-          bgSize="60px 60px"
-          pointerEvents="none"
-        />
-        <Container maxW="container.xl" position="relative">
-          <MotionFlex
-            direction={{ base: 'column', md: 'row' }}
-            align={{ base: 'flex-start', md: 'flex-end' }}
-            justify="space-between"
-            gap={6}
-            initial="hidden"
-            animate="show"
-            variants={stagger}
-          >
-            <MotionBox variants={fadeUp}>
-              <Box>
-                <Text fontSize="xs" fontWeight="700" color="brand.primaryDark"
-                  letterSpacing="widest" textTransform="uppercase" mb={4}>
-                  Selected Work
-                </Text>
-                <Heading
-                  as="h1"
-                  fontSize={{ base: '5xl', md: '7xl' }}
-                  fontWeight="800" color="gray.900"
-                  letterSpacing="-0.04em" lineHeight="0.95" mb={6}
-                >
-                  Projects
-                </Heading>
-                <Text fontSize="lg" color="gray.600" maxW="520px" lineHeight="1.8">
-                  Live platforms deployed across Africa — from agricultural data
-                  infrastructure and investment marketplaces to event systems
-                  and community platforms.
-                </Text>
-              </Box>
-            </MotionBox>
-            <MotionBox variants={fadeUp}>
-              <Box textAlign={{ base: 'left', md: 'right' }} flexShrink={0}>
-                <Text fontFamily="heading" fontSize="5xl" fontWeight="600" color="gray.900" letterSpacing="-0.02em">
-                  {allProjects.length}
-                </Text>
-                <Text fontSize="sm" color="gray.600" fontWeight="500">Live Platforms</Text>
-              </Box>
-            </MotionBox>
-          </MotionFlex>
-        </Container>
-      </Box>
-
-      {/* PROJECT LIST */}
-      <Box pb={24}>
+      <Box py={SECTION_PY} bg="#F5F7F6">
         <Container maxW="container.xl">
-          <VStack spacing={0} align="stretch">
-            {allProjects.map((project, idx) => {
-              const isEven = idx % 2 === 0
-              return (
-                <MotionBox
-                  key={project.id}
-                  initial={{ opacity: 0, x: isEven ? -30 : 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] } as any}
-                  borderTop="1px solid #E3DCCF"
-                  py={{ base: 12, md: 16 }}
-                  _last={{ borderBottom: '1px solid #E3DCCF' }}
-                >
-                  <Grid
-                    templateColumns={{ base: '1fr', lg: '1fr 1fr' }}
-                    gap={{ base: 8, md: 14 }}
-                    alignItems="center"
-                  >
-                    {/* Content */}
-                    <GridItem order={{ base: 2, lg: isEven ? 1 : 2 }}>
-                      <Flex align="center" gap={3} mb={5}>
-                        <Text fontSize="xs" fontWeight="800" color="gray.600" letterSpacing="widest">
-                          {String(idx + 1).padStart(2, '0')}
-                        </Text>
-                        <Box w="24px" h="1px" bg="gray.300" />
-                        <Badge
-                          px={3} py={1} rounded="full"
-                          bg="brand.border" color="brand.muted"
-                          fontSize="xs" fontWeight="600"
-                        >
-                          {project.category}
-                        </Badge>
-                      </Flex>
-
-                      <Heading
-                        as="h2"
-                        fontSize={{ base: '3xl', md: '4xl' }}
-                        fontWeight="800" color="gray.900"
-                        letterSpacing="-0.03em" lineHeight="1.1" mb={3}
-                      >
-                        {project.title}
-                      </Heading>
-
-                      <Text fontSize="xs" color="gray.500" fontWeight="600" mb={5}
-                        textTransform="uppercase" letterSpacing="wide">
-                        {project.subtitle}
+          {allProjects.map((project, idx) => {
+            const imageFirst = idx % 2 === 1
+            return (
+              <Reveal key={project.id} borderTop="1px solid" borderColor="brand.border" py={{ base: 14, md: 20 }}>
+                <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={{ base: 10, lg: 16 }} alignItems="center">
+                  <GridItem order={{ base: 2, lg: imageFirst ? 2 : 1 }}>
+                    <Flex align="center" gap={3}>
+                      <Text fontSize="sm" fontWeight="700" color="gray.400" fontFamily="heading">
+                        {String(idx + 1).padStart(2, "0")}
                       </Text>
-
-                      <Text fontSize="md" color="gray.600" lineHeight="1.9" mb={8}>
-                        {project.description}
+                      <Box w="24px" h="1px" bg="gray.300" />
+                      <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="wider" textTransform="uppercase">
+                        {project.category}
                       </Text>
+                    </Flex>
+                    <Heading as="h2" mt={5} fontSize={{ base: "3xl", md: "40px" }} fontWeight="800" color="gray.900" letterSpacing="-0.03em" lineHeight="1.1">
+                      {project.title}
+                    </Heading>
+                    <Text mt={3} fontSize="md" fontWeight="500" color="gray.500">{project.subtitle}</Text>
+                    <Text mt={6} fontSize="md" color="gray.600" lineHeight="1.85">{project.description}</Text>
 
-                      {/* Stats */}
-                      <Flex gap={8} mb={8} flexWrap="wrap">
-                        {project.stats.map((stat) => (
-                          <Box key={stat.label}>
-                            <Text
-                              fontFamily="heading"
-                              fontSize="2xl" fontWeight="600"
-                              color={project.accent}
-                              letterSpacing="-0.015em" lineHeight="1" mb={1}
-                            >
-                              {stat.value}
-                            </Text>
-                            <Text fontSize="xs" color="gray.500" fontWeight="500"
-                              textTransform="uppercase" letterSpacing="wide">
-                              {stat.label}
-                            </Text>
-                          </Box>
-                        ))}
-                      </Flex>
-
-                      {/* Tech */}
-                      <Flex flexWrap="wrap" gap={2} mb={8}>
-                        {project.tech.map((t) => (
-                          <Badge key={t} px={3} py={1} rounded="full"
-                            bg="brand.border" color="brand.muted"
-                            fontWeight="500" fontSize="xs">
-                            {t}
-                          </Badge>
-                        ))}
-                      </Flex>
-
-                      {/* CTA */}
-                      <ChakraLink
-                        href={project.href} isExternal
-                        display="inline-flex" alignItems="center" gap={3}
-                        color="gray.900" fontWeight="700" fontSize="sm"
-                        _hover={{ textDecoration: 'none', gap: '20px' }}
-                        transition="gap 0.2s"
-                      >
-                        <Flex
-                          w={10} h={10} rounded="full"
-                          bg={project.accent}
-                          align="center" justify="center"
-                          flexShrink={0}
-                        >
-                          <Icon as={FaExternalLinkAlt} boxSize={3.5} color="white" />
-                        </Flex>
-                        View Live Project
-                      </ChakraLink>
-                    </GridItem>
-
-                    {/* Image */}
-                    <GridItem order={{ base: 1, lg: isEven ? 2 : 1 }}>
-                      <ChakraLink href={project.href} isExternal _hover={{ textDecoration: 'none' }}>
-                        <Box
-                          position="relative"
-                          rounded="2xl"
-                          overflow="hidden"
-                          h={{ base: '240px', md: '340px', lg: '400px' }}
-                          border="1px solid #E3DCCF"
-                          transition="all 0.35s cubic-bezier(0.4,0,0.2,1)"
-                          _hover={{
-                            transform: 'scale(1.025)',
-                            boxShadow: `0 40px 100px ${project.accent}40`,
-                            borderColor: `${project.accent}66`,
-                          }}
-                          bgGradient={`linear(to-br, ${project.gradientFrom}, ${project.gradientTo})`}
-                        >
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            style={{ objectFit: 'cover', objectPosition: 'top' }}
-                            sizes="(max-width: 992px) 100vw, 50vw"
-                          />
-                          <Box
-                            position="absolute" bottom={0} left={0} right={0} h="35%"
-                            bgGradient={`linear(to-t, ${project.gradientFrom}BB, transparent)`}
-                            pointerEvents="none"
-                          />
+                    <SimpleGrid columns={3} spacing={6} mt={8} pt={8} borderTop="1px solid" borderColor="brand.border">
+                      {project.stats.map((st) => (
+                        <Box key={st.label}>
+                          <Text fontFamily="heading" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" color="gray.900" letterSpacing="-0.02em" lineHeight="1">
+                            {st.value}
+                          </Text>
+                          <Text mt={2} fontSize="xs" color="gray.500" fontWeight="500">{st.label}</Text>
                         </Box>
-                      </ChakraLink>
-                    </GridItem>
-                  </Grid>
-                </MotionBox>
-              )
-            })}
-          </VStack>
+                      ))}
+                    </SimpleGrid>
+
+                    <Flex wrap="wrap" gap={2} mt={8}>
+                      {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
+                    </Flex>
+
+                    <ChakraLink
+                      href={project.href} isExternal
+                      display="inline-flex" alignItems="center" gap={2} mt={8}
+                      px={6} h="46px" rounded="full" bg="brand.primary" color="white" fontSize="sm" fontWeight="600"
+                      _hover={{ bg: "brand.primaryLight", textDecoration: "none", gap: 3 }} transition="all 0.2s"
+                    >
+                      View Live Project <FaArrowRight size={11} />
+                    </ChakraLink>
+                  </GridItem>
+
+                  <GridItem order={{ base: 1, lg: imageFirst ? 1 : 2 }}>
+                    <ChakraLink href={project.href} isExternal display="block" _hover={{ textDecoration: "none" }}>
+                      <Box
+                        position="relative" rounded="2xl" overflow="hidden" bg="gray.100"
+                        border="1px solid" borderColor="brand.border"
+                        boxShadow="0 24px 60px rgba(17,24,39,0.10)"
+                        sx={{ aspectRatio: "16 / 10" }}
+                        transition="transform 0.4s ease"
+                        _hover={{ transform: "translateY(-6px)" }}
+                      >
+                        <Image
+                          src={project.image} alt={project.title} fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          style={{ objectFit: "cover", objectPosition: "top" }}
+                        />
+                      </Box>
+                    </ChakraLink>
+                  </GridItem>
+                </Grid>
+              </Reveal>
+            )
+          })}
         </Container>
       </Box>
 
-      {/* BOTTOM CTA */}
-      <Box py={24} bg="#F8F7F4">
-        <Container maxW="container.xl">
-          <MotionBox
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 } as any}
-          >
-            <Box
-              bg="brand.navy"
-              rounded="3xl"
-              p={{ base: 10, md: 14 }}
-              position="relative"
-              overflow="hidden"
-            >
-              <Box
-                position="absolute" inset={0}
-                bgImage="radial-gradient(ellipse 50% 80% at 50% 100%, rgba(71,117,52,0.25) 0%, transparent 70%)"
-                pointerEvents="none"
-                rounded="3xl"
-              />
-              <Flex direction={{ base: 'column', md: 'row' }} align="center" justify="space-between" gap={8} position="relative">
-                <Box>
-                  <Text fontSize="xs" fontWeight="700" color="brand.primaryTint"
-                    letterSpacing="widest" textTransform="uppercase" mb={3}>
-                    Let's Build Together
-                  </Text>
-                  <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }}
-                    fontWeight="800" color="white" letterSpacing="-0.03em" lineHeight="1.1">
-                    Have a project in mind?
-                  </Heading>
-                </Box>
-                <ChakraLink
-                  href="/contact"
-                  display="inline-flex" alignItems="center" gap={3}
-                  bgGradient="linear(135deg, brand.primary, brand.primaryLight)"
-                  color="white" px={8} py={4} rounded="xl"
-                  fontSize="sm" fontWeight="700" flexShrink={0}
-                  _hover={{
-                    bgGradient: 'linear(135deg, brand.primaryDark, brand.primary)',
-                    textDecoration: 'none',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 16px 40px rgba(71,117,52,0.4)',
-                  }}
-                  transition="all 0.2s"
-                >
-                  Start a Conversation
-                  <Icon as={FaExternalLinkAlt} boxSize={3.5} />
-                </ChakraLink>
-              </Flex>
-            </Box>
-          </MotionBox>
-        </Container>
-      </Box>
+      <CtaBanner title="Have a project" highlight="in mind?" bg="#EAF3EE" secondary={null} />
     </Box>
   )
 }

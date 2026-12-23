@@ -9,7 +9,6 @@ import {
   useDisclosure,
   Stack,
   Container,
-  Text,
   Button,
 } from '@chakra-ui/react'
 import { HamburgerIcon, CloseIcon } from '@chakra-ui/icons'
@@ -24,7 +23,7 @@ const navLinks = [
 ]
 
 export default function Navbar() {
-  const { isOpen, onToggle } = useDisclosure()
+  const { isOpen, onToggle, onClose } = useDisclosure()
   const pathname = usePathname()
 
   return (
@@ -33,30 +32,29 @@ export default function Navbar() {
       position="fixed"
       top={0}
       w="full"
-      bg="rgba(30,45,38,0.92)"
-      backdropFilter="blur(16px)"
-      borderBottom="1px solid rgba(255,255,255,0.07)"
+      bg="rgba(243,248,245,0.82)"
+      backdropFilter="saturate(180%) blur(20px)"
+      borderBottom="1px solid"
+      borderColor="blackAlpha.100"
       zIndex={1000}
     >
       <Container maxW="container.xl">
         <Flex h={16} alignItems="center" justifyContent="space-between">
-
-          {/* Logo */}
           <ChakraLink
             as={Link}
             href="/"
             fontWeight="800"
             fontSize="md"
-            color="white"
+            color="gray.900"
             letterSpacing="-0.025em"
-            _hover={{ textDecoration: 'none', color: 'brand.primaryTint' }}
+            _hover={{ textDecoration: 'none', color: 'brand.primary' }}
             transition="color 0.15s"
+            onClick={onClose}
           >
             Joshua Alana
           </ChakraLink>
 
-          {/* Desktop Nav Links */}
-          <HStack as="nav" spacing={1} display={{ base: 'none', md: 'flex' }}>
+          <HStack spacing={1} display={{ base: 'none', md: 'flex' }}>
             {navLinks.map((link) => {
               const active = pathname === link.href
               return (
@@ -69,9 +67,10 @@ export default function Navbar() {
                   rounded="full"
                   fontSize="sm"
                   fontWeight={active ? '600' : '500'}
-                  color={active ? 'white' : 'gray.400'}
-                  bg={active ? 'rgba(255,255,255,0.1)' : 'transparent'}
-                  _hover={{ color: 'white', bg: 'rgba(255,255,255,0.08)', textDecoration: 'none' }}
+                  color={active ? 'brand.primary' : 'gray.600'}
+                  bg={active ? 'white' : 'transparent'}
+                  boxShadow={active ? '0 1px 3px rgba(17,24,39,0.08)' : 'none'}
+                  _hover={{ color: 'gray.900', bg: 'white', textDecoration: 'none' }}
                   transition="all 0.15s"
                 >
                   {link.label}
@@ -80,48 +79,39 @@ export default function Navbar() {
             })}
           </HStack>
 
-          {/* Desktop CTA */}
-          <HStack spacing={3} display={{ base: 'none', md: 'flex' }}>
-            <Button
-              as={Link}
-              href="/contact"
-              size="sm"
-              bg="brand.primary"
-              color="white"
-              fontWeight="600"
-              px={5}
-              h="36px"
-              fontSize="sm"
-              rounded="md"
-              _hover={{ bg: 'brand.primaryDark', boxShadow: '0 4px 14px rgba(71,117,52,0.35)', transform: 'translateY(-1px)' }}
-              transition="all 0.15s"
-            >
-              Contact
-            </Button>
-          </HStack>
+          <Button
+            as={Link}
+            href="/contact"
+            display={{ base: 'none', md: 'inline-flex' }}
+            size="sm"
+            bg="brand.primary"
+            color="white"
+            fontWeight="600"
+            px={5}
+            h="36px"
+            fontSize="sm"
+            rounded="full"
+            _hover={{ bg: 'brand.primaryLight' }}
+            transition="all 0.15s"
+          >
+            Contact
+          </Button>
 
-          {/* Mobile Hamburger */}
           <IconButton
             size="sm"
             icon={isOpen ? <CloseIcon boxSize={3} /> : <HamburgerIcon boxSize={4} />}
-            aria-label="Toggle Navigation"
+            aria-label="Toggle navigation"
             display={{ md: 'none' }}
             onClick={onToggle}
             variant="ghost"
-            color="gray.300"
-            _hover={{ bg: 'whiteAlpha.100' }}
+            color="gray.700"
+            _hover={{ bg: 'blackAlpha.50' }}
           />
         </Flex>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <Box
-            pb={4}
-            display={{ md: 'none' }}
-            borderTop="1px solid rgba(255,255,255,0.07)"
-            mt={1}
-          >
-            <Stack spacing={1} px={1}>
+          <Box pb={4} display={{ md: 'none' }} borderTop="1px solid" borderColor="blackAlpha.100">
+            <Stack spacing={1} pt={3}>
               {[...navLinks, { href: '/contact', label: 'Contact' }].map((link) => {
                 const active = pathname === link.href
                 return (
@@ -132,13 +122,13 @@ export default function Navbar() {
                     display="block"
                     px={3}
                     py={2.5}
-                    rounded="md"
-                    color={active ? 'white' : 'gray.400'}
+                    rounded="lg"
+                    color={active ? 'brand.primary' : 'gray.700'}
                     fontWeight={active ? '600' : '500'}
-                    fontSize="sm"
-                    bg={active ? 'rgba(255,255,255,0.1)' : 'transparent'}
-                    _hover={{ color: 'white', bg: 'rgba(255,255,255,0.08)', textDecoration: 'none' }}
-                    onClick={onToggle}
+                    fontSize="md"
+                    bg={active ? 'white' : 'transparent'}
+                    _hover={{ bg: 'white', textDecoration: 'none' }}
+                    onClick={onClose}
                   >
                     {link.label}
                   </ChakraLink>

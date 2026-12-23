@@ -60,63 +60,11 @@ export default function Footer() {
         position="absolute" top="-100px" left="50%"
         transform="translateX(-50%)"
         w="800px" h="300px"
-        bgGradient="radial(ellipse, rgba(71,117,52,0.15) 0%, transparent 70%)"
-        pointerEvents="none"
-      />
-      <Box
-        position="absolute" inset={0}
-        bgImage="linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                 linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)"
-        bgSize="60px 60px"
+        bgGradient="radial(ellipse, rgba(4,120,87,0.15) 0%, transparent 70%)"
         pointerEvents="none"
       />
 
       <Container maxW="container.xl" position="relative">
-
-        {/* Top CTA band */}
-        <Flex
-          direction={{ base: 'column', md: 'row' }}
-          align="center"
-          justify="space-between"
-          borderBottom="1px solid rgba(255,255,255,0.07)"
-          py={10}
-          gap={5}
-        >
-          <Box>
-            <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight="800"
-              color="white" letterSpacing="-0.025em" mb={1}>
-              Open to new engagements
-            </Text>
-            <Text fontSize="sm" color="gray.500">
-              Consultancy, advisory roles, and development technology projects across Africa.
-            </Text>
-          </Box>
-          <ChakraLink
-            as={Link}
-            href="/contact"
-            display="inline-flex"
-            alignItems="center"
-            gap={2}
-            bgGradient="linear(135deg, brand.primary, brand.primaryLight)"
-            color="white"
-            px={7}
-            py={3.5}
-            rounded="xl"
-            fontSize="sm"
-            fontWeight="700"
-            flexShrink={0}
-            _hover={{
-              bgGradient: 'linear(135deg, brand.primaryDark, brand.primary)',
-              textDecoration: 'none',
-              transform: 'translateY(-2px)',
-              boxShadow: '0 12px 32px rgba(71,117,52,0.4)',
-            }}
-            transition="all 0.2s"
-          >
-            Start a Conversation
-            <Icon as={FaArrowRight} boxSize={3.5} />
-          </ChakraLink>
-        </Flex>
 
         {/* Main footer grid */}
         <Grid
