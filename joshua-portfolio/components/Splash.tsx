@@ -13,6 +13,7 @@ const MP = motion.p as React.ComponentType<any>
 const MH2 = motion.h2 as React.ComponentType<any>
 
 const KEY = 'ja-splash-seen'
+const AUTO_MS = 5000 // how long the question waits before continuing on its own
 const ease = [0.76, 0, 0.24, 1] as const
 const rise = [0.22, 1, 0.36, 1] as const
 const NAME = 'Joshua Alana'
@@ -52,6 +53,28 @@ export default function Splash() {
   const [phase, setPhase] = useState<'intro' | 'ask'>('intro')
   const [count, setCount] = useState(0)
   const pending = useRef<string | null>(null)
+  const [left, setLeft] = useState(AUTO_MS)
+  const paused = useRef(false)
+
+  // Question phase: continue to the site automatically if nothing is chosen.
+  useEffect(() => {
+    if (phase !== 'ask' || !show) return
+    let last = performance.now()
+    let remaining = AUTO_MS
+    let raf = 0
+    const tick = (now: number) => {
+      if (!paused.current) remaining -= now - last
+      last = now
+      setLeft(Math.max(0, remaining))
+      if (remaining > 0) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [phase, show])
+
+  useEffect(() => {
+    if (phase === 'ask' && left <= 0) setShow(false)
+  }, [phase, left])
 
   useEffect(() => {
     if (document.documentElement.hasAttribute('data-splash-seen')) {
@@ -65,7 +88,7 @@ export default function Splash() {
     document.getElementById('splash')?.style.setProperty('animation', 'none') // JS is alive: cancel the failsafe
 
     const start = performance.now()
-    const total = 1800
+    const total = 1600
     let raf = 0
     const tick = (now: number) => {
       const p = Math.min((now - start) / total, 1)
@@ -201,7 +224,7 @@ export default function Splash() {
                         animate={{ y: '0%', transition: { duration: 0.8, ease: rise, delay: 0.9 } }}
                         style={{ margin: 0, fontSize: 'clamp(16px, 1.6vw, 22px)', color: 'rgba(246,245,240,0.75)' }}
                       >
-                        Building technology for impact — Data · M&amp;E · AgriTech
+                        Building technology for impact — Data · M&amp;E · AgriTech · R&amp;D
                       </MP>
                     </div>
                   </MDiv>
@@ -224,7 +247,12 @@ export default function Splash() {
                       </MH2>
                     </div>
 
-                    <div className="splash-grid" style={{ display: 'grid', gap: 12, marginTop: 'clamp(24px, 4vh, 48px)' }}>
+                    <div
+                      className="splash-grid"
+                      onPointerEnter={(e: React.PointerEvent) => { if (e.pointerType === 'mouse') paused.current = true }}
+                      onPointerLeave={() => { paused.current = false }}
+                      style={{ display: 'grid', gap: 12, marginTop: 'clamp(24px, 4vh, 48px)' }}
+                    >
                       {choices.map((c, i) => (
                         <MButton
                           key={c.label}
@@ -279,14 +307,22 @@ export default function Splash() {
                   onClick={() => choose()}
                   style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'none', border: 'none', color: PAPER, cursor: 'pointer', padding: 0, margin: '0 auto' }}
                 >
-                  <MSpan
-                    animate={{ y: [0, 6, 0] }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{ width: 26, height: 40, borderRadius: 999, border: '1.5px solid rgba(246,245,240,0.5)', display: 'flex', justifyContent: 'center', paddingTop: 7 }}
-                  >
-                    <span style={{ width: 3, height: 8, borderRadius: 3, background: LIME }} />
-                  </MSpan>
-                  <span style={{ fontSize: 14, fontWeight: 600 }}>Just explore the site</span>
+                  <span style={{ position: 'relative', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="44" height="44" viewBox="0 0 44 44" style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
+                      <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(246,245,240,0.18)" strokeWidth="2" />
+                      <circle cx="22" cy="22" r="20" fill="none" stroke={LIME} strokeWidth="2" strokeLinecap="round"
+                        strokeDasharray={2 * Math.PI * 20} strokeDashoffset={2 * Math.PI * 20 * (1 - left / AUTO_MS)}
+                        style={{ transition: 'stroke-dashoffset 0.1s linear' }} />
+                    </svg>
+                    <MSpan animate={{ y: [0, 4, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                      style={{ fontSize: 16, color: LIME, lineHeight: 1 }}>↓</MSpan>
+                  </span>
+                  <span style={{ textAlign: 'left' }}>
+                    <span style={{ display: 'block', fontSize: 14, fontWeight: 600 }}>Just explore the site</span>
+                    <span style={{ display: 'block', fontSize: 12, color: 'rgba(246,245,240,0.55)', fontVariantNumeric: 'tabular-nums' }}>
+                      Continuing in {Math.ceil(left / 1000)}s
+                    </span>
+                  </span>
                 </MButton>
               )}
             </div>

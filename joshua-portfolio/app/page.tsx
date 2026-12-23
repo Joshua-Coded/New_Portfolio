@@ -29,6 +29,11 @@ const services = [
     description:
       "Connecting governments, NGOs, development partners, and the private sector around shared data goals.",
   },
+  {
+    title: "Research & Development",
+    description:
+      "Social media analysis and applied research that turn institutional data into direction for what to build next.",
+  },
 ];
 
 const processSteps = [
@@ -151,7 +156,7 @@ export default function Home() {
             {[
               { k: "Currently", v: "IT Consultant, AGRA" },
               { k: "Based in", v: "Kigali, Rwanda" },
-              { k: "Focus", v: "Data · M&E · AgriTech" },
+              { k: "Focus", v: "Data · M&E · AgriTech · R&D" },
             ].map((f, i) => (
               <Box key={f.k} pt={5} pb={{ base: 4, md: 0 }} pl={{ md: i ? 8 : 0 }}
                 borderLeft={{ md: i ? "1px solid" : "none" }} borderColor="brand.border">
@@ -163,7 +168,7 @@ export default function Home() {
         </Container>
       </Box>
 
-      <WordMarquee words={["Data Systems", "M&E Frameworks", "Agricultural Technology", "Impact Analytics", "Stakeholder Platforms"]} />
+      <WordMarquee words={["Data Systems", "M&E Frameworks", "Agricultural Technology", "Impact Analytics", "Research & Development", "Stakeholder Platforms"]} />
 
       {/* ── AT A GLANCE (bento) ──────────────────────────────────── */}
       <Box id="impact" py={SECTION_PY} bg="brand.paper">

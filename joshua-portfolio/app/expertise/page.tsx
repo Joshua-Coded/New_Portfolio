@@ -8,6 +8,7 @@ import {
   FaSeedling,
   FaCode,
   FaProjectDiagram,
+  FaFlask,
   FaCheck,
 } from "react-icons/fa";
 import { CtaBig, IconTile, PageHero, Reveal, SECTION_PY, SectionHeader } from "@/components/ui";
@@ -85,6 +86,18 @@ const services = [
       "Open-source development and documentation",
     ],
   },
+  {
+    icon: FaFlask,
+    title: "Research & Development",
+    description:
+      "Social media analysis and applied research that help institutions understand their audiences and decide what to build next.",
+    deliverables: [
+      "Social media analytics and listening for institutions",
+      "Audience, sentiment and engagement insight reports",
+      "Desk research, benchmarking and feasibility studies",
+      "Prototyping and piloting new digital solutions",
+    ],
+  },
 ];
 
 const frameworks = [
@@ -137,7 +150,7 @@ export default function Expertise() {
         highlight="services."
         lead="Technology, data, and M&E capabilities tailored for development organisations working across African food systems."
         facts={[
-          { k: "Services", v: "6 core offerings" },
+          { k: "Services", v: "7 core offerings" },
           { k: "Partners", v: "AGRA, NGOs, governments" },
           { k: "Standards", v: "OECD DAC · SDG 2 · MEAL" },
         ]}
@@ -147,7 +160,7 @@ export default function Expertise() {
             <Box position="absolute" right="-80px" top="-80px" w="240px" h="240px" rounded="full" bg="brand.accent" opacity={0.12} />
             <Flex justify="space-between" align="center" mb={6}>
               <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">The menu</Text>
-              <Text fontFamily="heading" fontStyle="italic" color="whiteAlpha.600">06 services</Text>
+              <Text fontFamily="heading" fontStyle="italic" color="whiteAlpha.600">07 services</Text>
             </Flex>
             {services.map((s, i) => (
               <Flex key={s.title} align="center" gap={4} py={3} borderTop="1px solid" borderColor="whiteAlpha.200">
@@ -167,7 +180,7 @@ export default function Expertise() {
       {/* ── SERVICES (numbered rows) ─────────────────────────────── */}
       <Box py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
-          <SectionHeader index="01" eyebrow="What I offer" title={<>Six ways I <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">help.</Box></>} />
+          <SectionHeader index="01" eyebrow="What I offer" title={<>Seven ways I <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">help.</Box></>} />
           <Box borderTop="1px solid" borderColor="brand.ink">
             {services.map((s, i) => (
               <Reveal key={s.title}>

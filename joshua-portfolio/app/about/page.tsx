@@ -6,6 +6,7 @@ import {
   FaChartBar,
   FaClipboardList,
   FaServer,
+  FaFlask,
   FaEnvelope,
   FaLinkedin,
   FaGithub,
@@ -45,6 +46,7 @@ const skills = [
   { category: "Data & Analytics", items: ["Power BI", "Tableau", "PostgreSQL", "TensorFlow", "Statistical Modeling"], icon: FaChartBar },
   { category: "M&E Tools", items: ["KoboToolbox", "ODK", "DHIS2", "Excel (Advanced)", "Impact Assessment"], icon: FaClipboardList },
   { category: "Infrastructure", items: ["Next.js", "Node.js", "Docker", "AWS", "Git", "CI/CD"], icon: FaServer },
+  { category: "Research & Development", items: ["Social Media Analytics", "Social Listening", "Audience Insights", "Desk Research", "Prototyping"], icon: FaFlask },
 ];
 
 const details = [
@@ -188,7 +190,7 @@ export default function About() {
       <Box py={SECTION_PY} bg="brand.paper">
         <Container maxW="container.xl">
           <SectionHeader index="03" eyebrow="Technical stack" title={<>Skills &amp; <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">tools.</Box></>} />
-          <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={{ base: 10, lg: 8 }}>
+          <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 5 }} spacing={{ base: 10, lg: 8 }}>
             {skills.map((s, i) => (
               <Reveal key={s.category} delay={i * 0.05}>
                 <IconTile icon={s.icon} />

@@ -67,6 +67,7 @@ const responsibilities = [
   "Design M&E frameworks and impact assessment tools aligned to donor standards",
   "Create dashboards and reporting tools for executive decision-makers",
   "Manage multi-country data collection and quality assurance processes",
+  "Analyse institutional social media and lead research & development on new digital initiatives",
 ];
 
 const label = { fontSize: "xs", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" as const };
