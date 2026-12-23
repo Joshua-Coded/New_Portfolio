@@ -3,6 +3,7 @@ import { Inter, Newsreader } from 'next/font/google'
 import { Providers } from './providers'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import Splash from '@/components/Splash'
 import { ScrollProgress, SmoothScroll } from '@/components/motion'
 import 'lenis/dist/lenis.css'
 
@@ -32,9 +33,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('ja-splash-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-splash-seen','')}catch(e){}`,
+          }}
+        />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `html[data-splash-seen] #splash{display:none}#splash{animation:splash-failsafe 0s linear 6s forwards}@keyframes splash-failsafe{to{visibility:hidden;opacity:0}}`,
+          }}
+        />
+        <noscript>
+          <style>{`#splash{display:none}`}</style>
+        </noscript>
+      </head>
       <body>
         <Providers>
+          <Splash />
           <SmoothScroll />
           <ScrollProgress />
           <Navbar />

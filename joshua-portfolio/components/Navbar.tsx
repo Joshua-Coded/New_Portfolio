@@ -72,7 +72,8 @@ export default function Navbar() {
   // Close on navigation; lock page scroll while open; Escape closes.
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
     return () => {
