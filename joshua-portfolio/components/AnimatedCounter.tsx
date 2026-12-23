@@ -28,6 +28,9 @@ export function AnimatedCounter({ to, suffix = '', prefix = '', duration = 1.8 }
       if (progress < 1) requestAnimationFrame(animate)
     }
     requestAnimationFrame(animate)
+    // Safety net: land on the real value even if frames are throttled.
+    const done = setTimeout(() => setCount(to), duration * 1000 + 300)
+    return () => clearTimeout(done)
   }, [isInView, to, duration])
 
   return <span ref={ref}>{prefix}{count.toLocaleString()}{suffix}</span>

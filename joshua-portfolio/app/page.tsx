@@ -2,60 +2,28 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import {
-  FaDatabase,
-  FaChartBar,
-  FaUsers,
-  FaSeedling,
-  FaArrowRight,
-} from "react-icons/fa";
-import {
-  Box,
-  Container,
-  Heading,
-  Text,
-  Button,
-  SimpleGrid,
-  Flex,
-  Grid,
-  GridItem,
-  HStack,
-  Link as ChakraLink,
-} from "@chakra-ui/react";
-import { TechMarquee } from "@/components/TechMarquee";
-import {
-  CtaBanner,
-  IconTile,
-  Reveal,
-  SECTION_PY,
-  SectionHeader,
-  StatsStrip,
-  cardStyle,
-  HeroTexture,
-  heroBase,
-} from "@/components/ui";
+import { FaArrowRight, FaArrowUp } from "react-icons/fa";
+import { Box, Container, Heading, Text, Button, Flex, Grid, GridItem, SimpleGrid } from "@chakra-ui/react";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { CtaBig, Eyebrow, Reveal, RotatingBadge, SECTION_PY, SectionHeader, WordMarquee } from "@/components/ui";
 
 const services = [
   {
-    icon: FaSeedling,
     title: "Agricultural Technology",
     description:
       "Digital platforms and data systems that drive food security programs across Sub-Saharan Africa.",
   },
   {
-    icon: FaDatabase,
     title: "Data & M&E Systems",
     description:
       "End-to-end monitoring frameworks and data pipelines that measure program performance at scale.",
   },
   {
-    icon: FaChartBar,
     title: "Impact Analytics",
     description:
       "Translating complex agricultural data into evidence-based insights for decision-makers and donors.",
   },
   {
-    icon: FaUsers,
     title: "Stakeholder Platforms",
     description:
       "Connecting governments, NGOs, development partners, and the private sector around shared data goals.",
@@ -64,235 +32,315 @@ const services = [
 
 const processSteps = [
   {
-    number: "01",
     title: "Discovery",
     description:
       "Understand your program context, data landscape, and stakeholder needs through structured workshops.",
   },
   {
-    number: "02",
     title: "Design",
     description:
       "Architect systems and frameworks precisely aligned to your development goals and organisational capacity.",
   },
   {
-    number: "03",
     title: "Deliver",
     description:
       "Build, test, and deploy with thorough documentation and capacity-building support for your teams.",
   },
 ];
 
-const impactStats = [
-  { to: 9, suffix: "", label: "Deployed Platforms" },
-  { to: 118, suffix: "+", label: "Countries Reached" },
-  { to: 6000, suffix: "+", label: "Expected Attendees" },
-  { to: 200, suffix: "+", label: "Certified Members" },
+const featured = [
+  { title: "AFSF Monitoring & Evaluation Platform", category: "M&E / Data Systems", image: "/projects/afsf-me-landing.png" },
+  { title: "IDTM Rwanda", category: "Marketplace / Travel", image: "/projects/idtm-hero.png" },
+  { title: "AFSF Community of Practice", category: "Community Platform", image: "/projects/thematic-platform.png" },
+  { title: "Africa Food Systems Forum 2026", category: "Event Platform", image: "/projects/event-registration.png.png" },
 ];
 
-const featuredProjects = [
-  {
-    title: "AFSF Monitoring & Evaluation Platform",
-    category: "M&E / Data Systems",
-    summary: "CAADP-aligned commitment tracking for 65+ partner organisations.",
-    image: "/projects/afsf-me-landing.png",
-  },
-  {
-    title: "IDTM Rwanda",
-    category: "Marketplace / Travel",
-    summary: "A local tourism marketplace connecting travellers with Rwandan hosts.",
-    image: "/projects/idtm-hero.png",
-  },
-  {
-    title: "AFSF Community of Practice",
-    category: "Community Platform",
-    summary: "Thematic platforms for partners across Africa's food systems.",
-    image: "/projects/thematic-platform.png",
-  },
-];
+const tools = ["Python", "Next.js", "PostgreSQL", "Power BI", "KoboToolbox", "DHIS2", "ODK", "Docker", "AWS", "TypeScript"];
+
+/** Tiny decorative bar chart — a nod to the data/M&E work. */
+function MiniBars({ color }: { color: string }) {
+  const bars = [28, 44, 36, 58, 50, 72, 64, 88];
+  return (
+    <Flex align="flex-end" gap="6px" h="88px">
+      {bars.map((h, i) => (
+        <Box key={i} w="10px" h={`${h}%`} bg={color} rounded="full" opacity={0.35 + i * 0.08} />
+      ))}
+    </Flex>
+  );
+}
 
 export default function Home() {
   return (
     <Box>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <Box position="relative" bg={heroBase} pt={{ base: 28, md: 40 }} pb={{ base: 16, md: 24 }} overflow="hidden">
-        <HeroTexture />
-        <Container maxW="container.xl" position="relative">
-          <Grid templateColumns={{ base: "1fr", lg: "1fr 400px" }} gap={{ base: 12, lg: 16 }} alignItems="center">
+      <Box bg="brand.paper" pt={{ base: 28, md: 36 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
+        <Container maxW="container.xl">
+          <Flex justify="space-between" align="center" mb={{ base: 8, md: 12 }}>
+            <Eyebrow index="01" label="IT Consultant · AGRA" />
+            <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
+              <Box w={2} h={2} rounded="full" bg="brand.status" />
+              <Text fontSize="sm" color="gray.600" fontWeight="500">Kigali, Rwanda — available for engagements</Text>
+            </Flex>
+          </Flex>
+
+          <Grid templateColumns={{ base: "1fr", lg: "1.35fr 0.65fr" }} gap={{ base: 12, lg: 12 }} alignItems="end">
             <GridItem>
-              <Flex align="center" gap={2} mb={7}>
-                <Box w={2} h={2} rounded="full" bg="brand.status" />
-                <Text fontSize="sm" color="gray.600" fontWeight="500">
-                  Available for engagements
-                </Text>
-              </Flex>
               <Heading
                 as="h1"
-                fontSize={{ base: "44px", md: "54px", xl: "60px" }}
-                fontWeight="800"
-                color="gray.900"
-                lineHeight="1.02"
-                letterSpacing="-0.04em"
+                fontSize={{ base: "60px", md: "104px", xl: "128px" }}
+                fontWeight="700"
+                color="brand.ink"
+                lineHeight="0.9"
+                letterSpacing="-0.055em"
               >
-                Building{" "}
-                <Box as="span" color="brand.primary" fontStyle="italic">
-                  Technology
-                </Box>
-                <Box as="br" display={{ base: "none", md: "block" }} />{" "}
-                for Development Impact
+                Building
+                <br />
+                <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">technology</Box>
+                <br />
+                for impact.
               </Heading>
-              <Text mt={7} fontSize={{ base: "lg", md: "xl" }} color="gray.600" maxW="540px" lineHeight="1.7">
-                IT Consultant at AGRA designing data systems, M&amp;E frameworks, and
-                agricultural technology solutions across Africa.
+              <Text mt={{ base: 8, md: 10 }} fontSize={{ base: "lg", md: "xl" }} color="gray.700" maxW="560px" lineHeight="1.65">
+                IT Consultant at AGRA designing data systems, M&amp;E frameworks, and agricultural
+                technology solutions across Africa.
               </Text>
-              <HStack spacing={3} mt={10} flexWrap="wrap">
+              <Flex gap={3} mt={10} wrap="wrap">
                 <Button
-                  as={Link} href="/expertise" size="lg" bg="brand.primary" color="white"
-                  px={8} h="52px" fontSize="sm" fontWeight="600" rounded="full"
-                  rightIcon={<FaArrowRight size={12} />}
-                  _hover={{ bg: "brand.primaryLight", transform: "translateY(-2px)", boxShadow: "0 12px 32px rgba(4,120,87,0.3)" }}
-                  transition="all 0.2s"
+                  as={Link} href="/projects" h="56px" px={8} rounded="full" bg="brand.ink" color="brand.paper"
+                  fontSize="sm" fontWeight="600" rightIcon={<FaArrowRight size={12} />}
+                  _hover={{ bg: "brand.primary", transform: "translateY(-2px)" }} transition="all 0.2s"
                 >
-                  View My Services
+                  See my work
                 </Button>
                 <Button
-                  as={Link} href="/contact" size="lg" variant="outline" borderColor="gray.300" color="gray.800" bg="whiteAlpha.700"
-                  px={8} h="52px" fontSize="sm" fontWeight="600" rounded="full"
-                  _hover={{ borderColor: "gray.900", bg: "white" }}
-                  transition="all 0.2s"
+                  as={Link} href="/contact" h="56px" px={8} rounded="full" variant="outline" borderColor="brand.ink"
+                  color="brand.ink" fontSize="sm" fontWeight="600"
+                  _hover={{ bg: "brand.accent", borderColor: "brand.accent" }} transition="all 0.2s"
                 >
-                  Get In Touch
+                  Get in touch
                 </Button>
-              </HStack>
+              </Flex>
             </GridItem>
 
             <GridItem position="relative">
-              {/* Ripple rings: a quiet, creative backdrop for the portrait */}
-              {[560, 720, 880].map((d, i) => (
-                <Box
-                  key={d} position="absolute" top="50%" left="50%" w={`${d}px`} h={`${d}px`}
-                  transform="translate(-50%, -50%)" rounded="full" pointerEvents="none"
-                  border="1px solid" borderColor={`rgba(4,120,87,${0.16 - i * 0.04})`}
-                  display={{ base: "none", lg: "block" }}
-                />
-              ))}
-              <Box
-                position="relative" rounded="3xl" overflow="hidden"
-                h={{ base: "420px", md: "450px" }}
-                boxShadow="0 30px 70px rgba(4,120,87,0.18), 0 10px 24px rgba(17,24,39,0.08)"
-              >
-                <Box
-                  position="absolute" top={0} left={0} right={0} bottom="96px"
-                  bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center top"
-                />
-                <Flex
-                  position="absolute" left={0} right={0} bottom={0} h="96px"
-                  bg="brand.navy" direction="column" justify="center" px={6}
-                >
-                  <Text fontSize="xs" fontWeight="700" color="brand.accent" letterSpacing="widest" textTransform="uppercase" mb={1}>
+              <Box position="relative" rounded="3xl" overflow="hidden" h={{ base: "460px", md: "560px" }} bg="brand.mint">
+                <Box position="absolute" top={0} left={0} right={0} bottom="104px" bgImage="url('/joshua-pavilion.jpg')" bgSize="cover" bgPosition="center top" />
+                <Flex position="absolute" left={0} right={0} bottom={0} h="104px" bg="brand.ink" direction="column" justify="center" px={6} color="white">
+                  <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">
                     Africa Food Systems Forum
                   </Text>
-                  <Text fontFamily="heading" fontSize="md" color="white" lineHeight="1.3">
+                  <Text mt={1} fontFamily="heading" fontSize="lg" lineHeight="1.3">
                     UAE–Africa Pavilion, Global Food Week 2026
                   </Text>
                 </Flex>
               </Box>
+              <Box position="absolute" top={{ base: "-36px", md: "-48px" }} left={{ base: "-12px", md: "-56px" }}>
+                <RotatingBadge text="Available for engagements • Kigali • " size={128} center={<FaArrowUp style={{ transform: "rotate(45deg)" }} />} />
+              </Box>
+            </GridItem>
+          </Grid>
+
+          {/* Fact strip */}
+          <SimpleGrid columns={{ base: 1, md: 3 }} mt={{ base: 14, md: 20 }} borderTop="1px solid" borderColor="brand.ink">
+            {[
+              { k: "Currently", v: "IT Consultant, AGRA" },
+              { k: "Based in", v: "Kigali, Rwanda" },
+              { k: "Focus", v: "Data · M&E · AgriTech" },
+            ].map((f, i) => (
+              <Box key={f.k} pt={5} pb={{ base: 4, md: 0 }} pl={{ md: i ? 8 : 0 }}
+                borderLeft={{ md: i ? "1px solid" : "none" }} borderColor="brand.border">
+                <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="gray.500">{f.k}</Text>
+                <Text mt={1} fontFamily="heading" fontSize="xl" color="brand.ink">{f.v}</Text>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Container>
+      </Box>
+
+      <WordMarquee words={["Data Systems", "M&E Frameworks", "Agricultural Technology", "Impact Analytics", "Stakeholder Platforms"]} />
+
+      {/* ── AT A GLANCE (bento) ──────────────────────────────────── */}
+      <Box py={SECTION_PY} bg="brand.paper">
+        <Container maxW="container.xl">
+          <SectionHeader index="02" eyebrow="At a glance" title={<>Impact, <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">in numbers.</Box></>} />
+          <Grid
+            gap={5}
+            templateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }}
+            templateAreas={{
+              base: `"a" "b" "c" "d" "e" "f"`,
+              md: `"a a b c" "a a d d" "e f f f"`,
+            }}
+          >
+            <GridItem area="a" bg="brand.forest" color="brand.paper" rounded="3xl" p={{ base: 8, md: 10 }}
+              display="flex" flexDirection="column" justifyContent="space-between" minH={{ md: "440px" }}>
+              <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.accent">
+                AFS Forum 2026
+              </Text>
+              <Box>
+                <MiniBars color="#C6F35E" />
+                <Text mt={8} fontFamily="heading" fontSize={{ base: "64px", md: "104px" }} fontWeight="600" lineHeight="0.9" letterSpacing="-0.04em" color="brand.accent">
+                  <AnimatedCounter to={6000} suffix="+" />
+                </Text>
+                <Text mt={3} fontSize="lg" color="whiteAlpha.800">Expected attendees</Text>
+              </Box>
+            </GridItem>
+
+            <GridItem area="b" bg="white" rounded="3xl" p={8} border="1px solid" borderColor="brand.border">
+              <Text fontFamily="heading" fontSize="56px" fontWeight="600" lineHeight="1" letterSpacing="-0.04em" color="brand.ink">
+                <AnimatedCounter to={118} suffix="+" />
+              </Text>
+              <Text mt={3} color="gray.600">Countries reached</Text>
+            </GridItem>
+
+            <GridItem area="c" bg="brand.accent" rounded="3xl" p={8} position="relative">
+              <Text fontFamily="heading" fontSize="56px" fontWeight="600" lineHeight="1" letterSpacing="-0.04em" color="brand.ink">
+                <AnimatedCounter to={9} />
+              </Text>
+              <Text mt={3} color="brand.ink">Deployed platforms</Text>
+              <Flex as={Link} href="/projects" position="absolute" top={6} right={6} w={10} h={10} rounded="full" bg="brand.ink"
+                color="brand.accent" align="center" justify="center" aria-label="View projects"
+                _hover={{ transform: "rotate(-45deg)" }} transition="transform 0.25s">
+                <FaArrowRight size={12} />
+              </Flex>
+            </GridItem>
+
+            <GridItem area="d" rounded="3xl" overflow="hidden" position="relative" minH="220px"
+              bgImage="url('/Joshua_Alana.jpg')" bgSize="cover" bgPosition="center 25%">
+              <Box position="absolute" inset={0} bgGradient="linear(to-r, rgba(11,20,17,0.75), transparent 70%)" />
+              <Box position="absolute" left={8} bottom={7} color="white">
+                <Text fontFamily="heading" fontSize="2xl">Joshua Alana</Text>
+                <Text fontSize="sm" color="whiteAlpha.800">IT Consultant &amp; Software Engineer</Text>
+              </Box>
+            </GridItem>
+
+            <GridItem area="e" bg="white" rounded="3xl" p={8} border="1px solid" borderColor="brand.border">
+              <Text fontFamily="heading" fontSize="56px" fontWeight="600" lineHeight="1" letterSpacing="-0.04em" color="brand.ink">
+                <AnimatedCounter to={200} suffix="+" />
+              </Text>
+              <Text mt={3} color="gray.600">Certified members</Text>
+            </GridItem>
+
+            <GridItem area="f" bg="brand.ink" color="brand.paper" rounded="3xl" p={{ base: 8, md: 10 }}
+              display="flex" flexDirection="column" justifyContent="center">
+              <Text fontFamily="heading" fontStyle="italic" fontSize={{ base: "xl", md: "3xl" }} lineHeight="1.35">
+                &ldquo;Technology that does not serve people and communities is just expensive noise.&rdquo;
+              </Text>
+              <Text mt={4} fontSize="sm" fontWeight="600" color="brand.accent">— Joshua Alana</Text>
             </GridItem>
           </Grid>
         </Container>
       </Box>
 
-      <StatsStrip stats={impactStats} bg="white" />
-
-      {/* ── SERVICES ─────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#EAF3EE">
+      {/* ── SERVICES (numbered editorial list) ───────────────────── */}
+      <Box py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
           <SectionHeader
+            index="03"
             eyebrow="Services"
-            title="How I Help Organisations"
+            title="How I help organisations."
             lead="Practical technology and data solutions for development programmes across Africa."
             action={{ label: "All services", href: "/expertise" }}
           />
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+          <Box borderTop="1px solid" borderColor="brand.ink">
             {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.05} {...cardStyle} p={{ base: 7, md: 9 }}>
-                <IconTile icon={s.icon} />
-                <Heading as="h3" mt={6} fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
+              <Grid
+                key={s.title} as={Link} href="/expertise" role="group"
+                templateColumns={{ base: "48px 1fr", md: "80px 1.1fr 1fr 56px" }}
+                gap={{ base: 4, md: 8 }} alignItems="center"
+                py={{ base: 7, md: 9 }} px={{ md: 4 }} borderBottom="1px solid" borderColor="brand.border"
+                transition="all 0.3s" _hover={{ bg: "brand.mint", px: { md: 8 } }}
+              >
+                <Text fontFamily="heading" fontStyle="italic" fontSize={{ base: "xl", md: "2xl" }} color="brand.primary">
+                  0{i + 1}
+                </Text>
+                <Heading as="h3" fontSize={{ base: "2xl", md: "40px" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink">
                   {s.title}
                 </Heading>
-                <Text mt={3} color="gray.600" fontSize="md" lineHeight="1.75" maxW="460px">
-                  {s.description}
-                </Text>
-              </Reveal>
+                <Text display={{ base: "none", md: "block" }} color="gray.600" lineHeight="1.7">{s.description}</Text>
+                <Flex display={{ base: "none", md: "flex" }} w={12} h={12} rounded="full" border="1px solid" borderColor="brand.ink"
+                  align="center" justify="center" transition="all 0.3s"
+                  _groupHover={{ bg: "brand.ink", color: "brand.accent", transform: "rotate(-45deg)" }}>
+                  <FaArrowRight size={13} />
+                </Flex>
+              </Grid>
             ))}
-          </SimpleGrid>
+          </Box>
         </Container>
       </Box>
 
-      {/* ── FEATURED PROJECTS ───────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
+      {/* ── SELECTED WORK (asymmetric showcase) ─────────────────── */}
+      <Box py={SECTION_PY} bg="brand.paper">
         <Container maxW="container.xl">
           <SectionHeader
-            eyebrow="Live Platforms"
-            title="9 Deployed Projects"
-            lead="A selection of platforms built for organisations across Africa."
-            action={{ label: "View all projects", href: "/projects" }}
+            index="04"
+            eyebrow="Selected work"
+            title={<>9 platforms, <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">live across Africa.</Box></>}
+            action={{ label: "All projects", href: "/projects" }}
           />
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6}>
-            {featuredProjects.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.06}>
-                <Box as={Link} href="/projects" display="block" {...cardStyle} p={0} overflow="hidden" h="full">
-                  <Box position="relative" h="210px" bg="gray.100" borderBottom="1px solid" borderColor="brand.border">
-                    <Image src={p.image} alt={p.title} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", objectPosition: "top" }} />
-                  </Box>
-                  <Box p={7}>
-                    <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="wider" textTransform="uppercase">
-                      {p.category}
-                    </Text>
-                    <Heading as="h3" mt={3} fontSize="xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em" lineHeight="1.3">
-                      {p.title}
-                    </Heading>
-                    <Text mt={2} fontSize="sm" color="gray.600" lineHeight="1.7">
-                      {p.summary}
-                    </Text>
-                  </Box>
-                </Box>
-              </Reveal>
-            ))}
-          </SimpleGrid>
+          <Grid templateColumns={{ base: "1fr", lg: "7fr 5fr" }} columnGap={8} rowGap={{ base: 10, lg: 14 }}>
+            {featured.map((p, i) => {
+              const big = i === 0 || i === 3;
+              return (
+                <GridItem key={p.title} alignSelf={i % 2 ? "end" : "start"}>
+                  <Reveal delay={(i % 2) * 0.08}>
+                    <Box as={Link} href="/projects" display="block" role="group">
+                      <Box position="relative" rounded="3xl" overflow="hidden" bg="brand.mint"
+                        h={{ base: "260px", md: big ? "460px" : "340px" }}>
+                        <Box position="absolute" inset={0} transition="transform 0.6s ease" _groupHover={{ transform: "scale(1.04)" }}>
+                          <Image src={p.image} alt={p.title} fill sizes="(max-width: 1024px) 100vw, 60vw"
+                            style={{ objectFit: "cover", objectPosition: "top" }} />
+                        </Box>
+                      </Box>
+                      <Flex mt={5} justify="space-between" align="flex-start" gap={4}>
+                        <Box>
+                          <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="brand.primary">
+                            {p.category}
+                          </Text>
+                          <Heading as="h3" mt={2} fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink">
+                            {p.title}
+                          </Heading>
+                        </Box>
+                        <Text fontFamily="heading" fontStyle="italic" fontSize="xl" color="gray.400">0{i + 1}</Text>
+                      </Flex>
+                    </Box>
+                  </Reveal>
+                </GridItem>
+              );
+            })}
+          </Grid>
         </Container>
       </Box>
 
       {/* ── PROCESS ──────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#EAF3EE">
+      <Box py={SECTION_PY} bg="brand.mint">
         <Container maxW="container.xl">
           <SectionHeader
+            index="05"
             eyebrow="Approach"
-            title="How I Work"
+            title="How I work."
             lead="Every engagement follows a structured methodology designed to deliver measurable outcomes — from the first workshop to the final handover."
           />
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 10, md: 12 }}>
+          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={{ base: 12, md: 10 }} position="relative">
+            <Box display={{ base: "none", md: "block" }} position="absolute" top="34px" left="0" right="0" h="1px" bg="brand.ink" opacity={0.2} />
             {processSteps.map((step, i) => (
-              <Reveal key={step.number} delay={i * 0.08} borderTop="2px solid" borderColor="brand.primary" pt={8}>
-                <Text fontFamily="heading" fontSize="5xl" fontWeight="600" color="brand.primary" lineHeight="1" letterSpacing="-0.03em">
-                  {step.number}
-                </Text>
-                <Heading as="h3" mt={6} fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
+              <Reveal key={step.title} delay={i * 0.1} position="relative">
+                <Flex w="68px" h="68px" rounded="full" bg={i === 1 ? "brand.ink" : "brand.paper"} color={i === 1 ? "brand.accent" : "brand.ink"}
+                  border="1px solid" borderColor="brand.ink" align="center" justify="center"
+                  fontFamily="heading" fontStyle="italic" fontSize="2xl" position="relative">
+                  0{i + 1}
+                </Flex>
+                <Heading as="h3" mt={8} fontSize={{ base: "3xl", md: "40px" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink">
                   {step.title}
                 </Heading>
-                <Text mt={3} fontSize="md" color="gray.600" lineHeight="1.75">
-                  {step.description}
-                </Text>
+                <Text mt={4} fontSize="md" color="gray.700" lineHeight="1.75" maxW="340px">{step.description}</Text>
               </Reveal>
             ))}
           </SimpleGrid>
         </Container>
       </Box>
 
-      {/* Tools I work with */}
-      <TechMarquee />
+      <WordMarquee words={tools} tone="lime" size="md" />
 
-      <CtaBanner bg="#F5F7F6" />
+      <CtaBig />
     </Box>
   );
 }

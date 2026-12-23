@@ -1,8 +1,7 @@
 "use client";
 
-import { Box, Container, Heading, Text, SimpleGrid, Flex, Grid, GridItem, Icon } from "@chakra-ui/react";
-import { FaCheck } from "react-icons/fa";
-import { CtaBanner, PageHero, Reveal, SECTION_PY, SectionHeader, Tag, cardStyle } from "@/components/ui";
+import { Box, Container, Heading, Text, SimpleGrid, Flex, Grid, GridItem } from "@chakra-ui/react";
+import { CtaBig, PageHero, Reveal, SECTION_PY, SectionHeader, Tag } from "@/components/ui";
 
 const caseStudies = [
   {
@@ -70,83 +69,99 @@ const responsibilities = [
   "Manage multi-country data collection and quality assurance processes",
 ];
 
+const label = { fontSize: "xs", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" as const };
+
 export default function Work() {
   return (
     <Box>
       <PageHero
-        eyebrow="Current Role"
+        index="04"
+        eyebrow="Experience"
         title="Professional"
-        highlight="Work"
+        highlight="work."
         lead="IT Consultant at AGRA building technology products and data systems for agricultural transformation under the AFS Forum (AFSF)."
+        words={caseStudies.map((c) => c.category)}
       />
 
       {/* ── CURRENT ROLE ─────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
+      <Box py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
-          <Box {...cardStyle} p={{ base: 7, md: 12 }} _hover={undefined}>
-            <Flex
-              direction={{ base: "column", md: "row" }} justify="space-between" align={{ base: "flex-start", md: "flex-end" }}
-              gap={4} pb={8} borderBottom="1px solid" borderColor="brand.border"
-            >
-              <Box>
-                <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="widest" textTransform="uppercase">
-                  AGRA — Alliance for a Green Revolution in Africa
-                </Text>
-                <Heading as="h2" mt={3} fontSize={{ base: "3xl", md: "4xl" }} fontWeight="800" color="gray.900" letterSpacing="-0.03em">
-                  IT Consultant
-                </Heading>
-              </Box>
-              <Text fontSize="md" color="gray.500" fontWeight="500">2024 – Present · Kigali, Rwanda</Text>
-            </Flex>
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacingX={10} spacingY={6} pt={8}>
-              {responsibilities.map((item) => (
-                <Flex key={item} gap={3} align="flex-start">
-                  <Flex mt={1} w={5} h={5} rounded="full" bg="#ECFDF5" align="center" justify="center" flexShrink={0}>
-                    <Icon as={FaCheck} boxSize={2.5} color="brand.primary" />
-                  </Flex>
-                  <Text fontSize="md" color="gray.700" lineHeight="1.7">{item}</Text>
+          <Box bg="brand.ink" color="brand.paper" rounded="3xl" p={{ base: 8, md: 14 }} position="relative" overflow="hidden">
+            <Box position="absolute" right="-100px" top="-100px" w="360px" h="360px" rounded="full" border="1px solid" borderColor="whiteAlpha.200" />
+            <Grid templateColumns={{ base: "1fr", lg: "5fr 7fr" }} gap={{ base: 10, lg: 16 }} position="relative">
+              <GridItem>
+                <Flex align="center" gap={2} display="inline-flex" px={3} py={1} rounded="full" bg="brand.accent" color="brand.ink">
+                  <Box w={2} h={2} rounded="full" bg="brand.ink" />
+                  <Text {...label}>Now</Text>
                 </Flex>
-              ))}
-            </SimpleGrid>
+                <Text mt={8} {...label} color="whiteAlpha.600">AGRA — Alliance for a Green Revolution in Africa</Text>
+                <Heading as="h2" mt={3} fontSize={{ base: "48px", md: "72px" }} fontWeight="700" letterSpacing="-0.05em" lineHeight="0.95">
+                  IT <Box as="span" fontStyle="italic" fontWeight="500" color="brand.accent">Consultant</Box>
+                </Heading>
+                <Text mt={6} fontSize="lg" color="whiteAlpha.700">2024 – Present · Kigali, Rwanda</Text>
+              </GridItem>
+              <GridItem>
+                <Box borderTop="1px solid" borderColor="whiteAlpha.300">
+                  {responsibilities.map((r, i) => (
+                    <Flex key={r} gap={5} py={4} borderBottom="1px solid" borderColor="whiteAlpha.200" align="baseline">
+                      <Text fontFamily="heading" fontStyle="italic" color="brand.accent" w="28px" flexShrink={0}>0{i + 1}</Text>
+                      <Text fontSize="md" color="whiteAlpha.900" lineHeight="1.6">{r}</Text>
+                    </Flex>
+                  ))}
+                </Box>
+              </GridItem>
+            </Grid>
           </Box>
         </Container>
       </Box>
 
-      {/* ── CASE STUDIES ─────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#EAF3EE">
+      {/* ── CASE STUDIES (editorial rows) ────────────────────────── */}
+      <Box py={SECTION_PY} bg="brand.paper">
         <Container maxW="container.xl">
           <SectionHeader
-            eyebrow="Key Initiatives"
-            title="Case Studies"
+            index="02"
+            eyebrow="Key initiatives"
+            title={<>Case <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">studies.</Box></>}
             lead="The problems I was brought in to solve, and how I solved them."
           />
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
+          <Box borderTop="1px solid" borderColor="brand.ink">
             {caseStudies.map((cs, i) => (
-              <Reveal key={cs.title} delay={(i % 3) * 0.05} {...cardStyle} display="flex" flexDirection="column">
-                <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="wider" textTransform="uppercase">
-                  {cs.category}
-                </Text>
-                <Heading as="h3" mt={3} fontSize="xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
-                  {cs.title}
-                </Heading>
-                <Box mt={6}>
-                  <Text fontSize="xs" fontWeight="700" color="gray.400" letterSpacing="wider" textTransform="uppercase">Challenge</Text>
-                  <Text mt={2} fontSize="sm" color="gray.600" lineHeight="1.75">{cs.challenge}</Text>
-                </Box>
-                <Box mt={5}>
-                  <Text fontSize="xs" fontWeight="700" color="gray.400" letterSpacing="wider" textTransform="uppercase">Approach</Text>
-                  <Text mt={2} fontSize="sm" color="gray.600" lineHeight="1.75">{cs.approach}</Text>
-                </Box>
-                <Flex wrap="wrap" gap={2} mt="auto" pt={7}>
-                  {cs.tech.map((t) => <Tag key={t}>{t}</Tag>)}
-                </Flex>
+              <Reveal key={cs.title}>
+                <Grid
+                  templateColumns={{ base: "1fr", lg: "1.1fr 1fr 1fr" }}
+                  gap={{ base: 6, lg: 12 }}
+                  py={{ base: 10, md: 12 }}
+                  borderBottom="1px solid"
+                  borderColor="brand.border"
+                >
+                  <Box>
+                    <Flex align="center" gap={3}>
+                      <Text fontFamily="heading" fontStyle="italic" fontSize="xl" color="brand.primary">0{i + 1}</Text>
+                      <Text {...label} color="gray.500">{cs.category}</Text>
+                    </Flex>
+                    <Heading as="h3" mt={4} fontSize={{ base: "2xl", md: "36px" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink" lineHeight="1.1">
+                      {cs.title}
+                    </Heading>
+                    <Flex wrap="wrap" gap={2} mt={6}>
+                      {cs.tech.map((t) => <Tag key={t}>{t}</Tag>)}
+                    </Flex>
+                  </Box>
+                  <Box>
+                    <Text {...label} color="brand.primary">The challenge</Text>
+                    <Text mt={3} fontSize="md" color="gray.700" lineHeight="1.8">{cs.challenge}</Text>
+                  </Box>
+                  <Box>
+                    <Text {...label} color="brand.primary">The approach</Text>
+                    <Text mt={3} fontSize="md" color="gray.700" lineHeight="1.8">{cs.approach}</Text>
+                  </Box>
+                </Grid>
               </Reveal>
             ))}
-          </SimpleGrid>
+          </Box>
         </Container>
       </Box>
 
-      <CtaBanner title="Interested in working" highlight="together?" bg="#F5F7F6" />
+      <CtaBig title="Interested in working" highlight="together?" />
     </Box>
   );
 }

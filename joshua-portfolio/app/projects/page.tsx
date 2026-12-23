@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { Box, Container, Heading, Text, Flex, Grid, GridItem, SimpleGrid, Link as ChakraLink } from "@chakra-ui/react"
 import { FaArrowRight, FaBolt, FaBuilding, FaChartLine, FaCheckCircle, FaClipboardList, FaCompass, FaLeaf, FaUsers } from "react-icons/fa"
-import { CtaBanner, PageHero, Reveal, SECTION_PY, Tag } from "@/components/ui"
+import { CtaBig, PageHero, Reveal, SECTION_PY, Tag } from "@/components/ui"
 
 const allProjects = [
   {
@@ -192,93 +192,82 @@ export default function Projects() {
   return (
     <Box>
       <PageHero
-        eyebrow="Selected Work"
-        title="Projects"
+        index="03"
+        eyebrow="Projects"
+        title="Selected"
+        highlight="work."
         lead="Live platforms deployed across Africa — from agricultural data infrastructure and investment marketplaces to event systems and community platforms."
+        words={allProjects.map((p) => p.title)}
         aside={
           <Box textAlign={{ base: "left", md: "right" }} flexShrink={0}>
-            <Text fontFamily="heading" fontSize={{ base: "5xl", md: "72px" }} fontWeight="600" color="gray.900" letterSpacing="-0.03em" lineHeight="1">
-              {allProjects.length}
+            <Text fontFamily="heading" fontStyle="italic" fontSize={{ base: "6xl", md: "96px" }} fontWeight="500" color="brand.primary" lineHeight="0.9">
+              {String(allProjects.length).padStart(2, "0")}
             </Text>
-            <Text mt={2} fontSize="sm" color="gray.500" fontWeight="500">Live Platforms</Text>
+            <Text mt={2} fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="gray.500">Live platforms</Text>
           </Box>
         }
       />
 
-      <Box py={SECTION_PY} bg="#F5F7F6">
+      <Box py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
-          {allProjects.map((project, idx) => {
-            const imageFirst = idx % 2 === 1
-            return (
-              <Reveal key={project.id} borderTop="1px solid" borderColor="brand.border" py={{ base: 14, md: 20 }}>
-                <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={{ base: 10, lg: 16 }} alignItems="center">
-                  <GridItem order={{ base: 2, lg: imageFirst ? 2 : 1 }}>
-                    <Flex align="center" gap={3}>
-                      <Text fontSize="sm" fontWeight="700" color="gray.400" fontFamily="heading">
-                        {String(idx + 1).padStart(2, "0")}
-                      </Text>
-                      <Box w="24px" h="1px" bg="gray.300" />
-                      <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="wider" textTransform="uppercase">
-                        {project.category}
-                      </Text>
-                    </Flex>
-                    <Heading as="h2" mt={5} fontSize={{ base: "3xl", md: "40px" }} fontWeight="800" color="gray.900" letterSpacing="-0.03em" lineHeight="1.1">
-                      {project.title}
-                    </Heading>
-                    <Text mt={3} fontSize="md" fontWeight="500" color="gray.500">{project.subtitle}</Text>
-                    <Text mt={6} fontSize="md" color="gray.600" lineHeight="1.85">{project.description}</Text>
+          {allProjects.map((project, idx) => (
+            <Reveal key={project.id} mb={{ base: 20, md: 28 }} _last={{ mb: 0 }}>
+              <ChakraLink href={project.href} isExternal display="block" role="group" _hover={{ textDecoration: "none" }}>
+                <Box position="relative" rounded="3xl" overflow="hidden" bg="brand.mint" h={{ base: "260px", md: "520px" }}>
+                  <Box position="absolute" inset={0} transition="transform 0.8s ease" _groupHover={{ transform: "scale(1.03)" }}>
+                    <Image src={project.image} alt={project.title} fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "top" }} />
+                  </Box>
+                  <Flex position="absolute" top={{ base: 4, md: 6 }} left={{ base: 4, md: 6 }} align="center" gap={2}
+                    px={4} py={2} rounded="full" bg="rgba(246,245,240,0.92)" backdropFilter="blur(8px)">
+                    <Text fontFamily="heading" fontStyle="italic" fontSize="sm" color="brand.primary">{String(idx + 1).padStart(2, "0")}</Text>
+                    <Text fontSize="xs" fontWeight="700" letterSpacing="0.14em" textTransform="uppercase" color="brand.ink">{project.category}</Text>
+                  </Flex>
+                  <Flex position="absolute" bottom={{ base: 4, md: 6 }} right={{ base: 4, md: 6 }} w={{ base: 12, md: 16 }} h={{ base: 12, md: 16 }}
+                    rounded="full" bg="brand.accent" color="brand.ink" align="center" justify="center"
+                    transition="transform 0.3s" _groupHover={{ transform: "rotate(-45deg)" }}>
+                    <FaArrowRight size={16} />
+                  </Flex>
+                </Box>
+              </ChakraLink>
 
-                    <SimpleGrid columns={3} spacing={6} mt={8} pt={8} borderTop="1px solid" borderColor="brand.border">
-                      {project.stats.map((st) => (
-                        <Box key={st.label}>
-                          <Text fontFamily="heading" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" color="gray.900" letterSpacing="-0.02em" lineHeight="1">
-                            {st.value}
-                          </Text>
-                          <Text mt={2} fontSize="xs" color="gray.500" fontWeight="500">{st.label}</Text>
-                        </Box>
-                      ))}
-                    </SimpleGrid>
-
-                    <Flex wrap="wrap" gap={2} mt={8}>
-                      {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
-                    </Flex>
-
-                    <ChakraLink
-                      href={project.href} isExternal
-                      display="inline-flex" alignItems="center" gap={2} mt={8}
-                      px={6} h="46px" rounded="full" bg="brand.primary" color="white" fontSize="sm" fontWeight="600"
-                      _hover={{ bg: "brand.primaryLight", textDecoration: "none", gap: 3 }} transition="all 0.2s"
-                    >
-                      View Live Project <FaArrowRight size={11} />
-                    </ChakraLink>
-                  </GridItem>
-
-                  <GridItem order={{ base: 1, lg: imageFirst ? 1 : 2 }}>
-                    <ChakraLink href={project.href} isExternal display="block" _hover={{ textDecoration: "none" }}>
-                      <Box
-                        position="relative" rounded="2xl" overflow="hidden" bg="gray.100"
-                        border="1px solid" borderColor="brand.border"
-                        boxShadow="0 24px 60px rgba(17,24,39,0.10)"
-                        sx={{ aspectRatio: "16 / 10" }}
-                        transition="transform 0.4s ease"
-                        _hover={{ transform: "translateY(-6px)" }}
-                      >
-                        <Image
-                          src={project.image} alt={project.title} fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          style={{ objectFit: "cover", objectPosition: "top" }}
-                        />
-                      </Box>
-                    </ChakraLink>
-                  </GridItem>
-                </Grid>
-              </Reveal>
-            )
-          })}
+              <Grid templateColumns={{ base: "1fr", lg: "1.1fr 1.2fr 0.9fr" }} gap={{ base: 6, lg: 12 }} mt={{ base: 8, md: 10 }}>
+                <GridItem>
+                  <Heading as="h2" fontSize={{ base: "3xl", md: "44px" }} fontWeight="700" letterSpacing="-0.04em" lineHeight="1.05" color="brand.ink">
+                    {project.title}
+                  </Heading>
+                  <Text mt={3} fontFamily="heading" fontStyle="italic" fontSize="lg" color="brand.primary">{project.subtitle}</Text>
+                </GridItem>
+                <GridItem>
+                  <Text fontSize="md" color="gray.700" lineHeight="1.85">{project.description}</Text>
+                  <Flex wrap="wrap" gap={2} mt={6}>
+                    {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
+                  </Flex>
+                </GridItem>
+                <GridItem>
+                  <SimpleGrid columns={{ base: 3, lg: 1 }} spacing={0} borderTop="1px solid" borderColor="brand.ink">
+                    {project.stats.map((st) => (
+                      <Flex key={st.label} direction={{ base: "column", lg: "row" }} justify="space-between" align={{ lg: "baseline" }}
+                        py={4} borderBottom="1px solid" borderColor="brand.border" gap={1} pr={{ base: 2, lg: 0 }}>
+                        <Text fontSize="xs" color="gray.500" fontWeight="500" order={{ base: 2, lg: 1 }}>{st.label}</Text>
+                        <Text fontFamily="heading" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="600" color="brand.ink" lineHeight="1" order={{ base: 1, lg: 2 }}>
+                          {st.value}
+                        </Text>
+                      </Flex>
+                    ))}
+                  </SimpleGrid>
+                  <ChakraLink href={project.href} isExternal display="inline-flex" alignItems="center" gap={2} mt={6}
+                    fontSize="sm" fontWeight="700" color="brand.ink" borderBottom="2px solid" borderColor="brand.accent" pb={1}
+                    _hover={{ textDecoration: "none", color: "brand.primary" }}>
+                    View live project <FaArrowRight size={10} />
+                  </ChakraLink>
+                </GridItem>
+              </Grid>
+            </Reveal>
+          ))}
         </Container>
       </Box>
 
-      <CtaBanner title="Have a project" highlight="in mind?" bg="#EAF3EE" secondary={null} />
+      <CtaBig title="Have a project" highlight="in mind?" />
     </Box>
   )
 }

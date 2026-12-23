@@ -10,6 +10,7 @@ import {
   Stack,
   Container,
   Button,
+  Text,
 } from '@chakra-ui/react'
 import { HamburgerIcon, CloseIcon } from '@chakra-ui/icons'
 import Link from 'next/link'
@@ -33,30 +34,25 @@ export default function Navbar() {
       position="fixed"
       top={0}
       w="full"
-      bg="rgba(243,248,245,0.82)"
+      bg="rgba(246,245,240,0.85)"
       backdropFilter="saturate(180%) blur(20px)"
       borderBottom="1px solid"
-      borderColor="blackAlpha.100"
+      borderColor="brand.border"
       zIndex={1000}
     >
       <Container maxW="container.xl">
         <Flex h={16} alignItems="center" justifyContent="space-between">
-          <ChakraLink
-            as={Link}
-            href="/"
-            fontWeight="800"
-            fontSize="md"
-            color="gray.900"
-            letterSpacing="-0.025em"
-            _hover={{ textDecoration: 'none', color: 'brand.primary' }}
-            transition="color 0.15s"
-            onClick={onClose}
-          >
-            Joshua Alana
+          <ChakraLink as={Link} href="/" onClick={onClose} display="flex" alignItems="center" gap={2}
+            _hover={{ textDecoration: 'none' }}>
+            <Flex w={8} h={8} rounded="full" bg="brand.ink" color="brand.accent" align="center" justify="center"
+              fontFamily="heading" fontStyle="italic" fontWeight="600" fontSize="md">
+              J
+            </Flex>
+            <Text fontWeight="700" fontSize="md" color="brand.ink" letterSpacing="-0.02em">Joshua Alana</Text>
           </ChakraLink>
 
           <HStack spacing={1} display={{ base: 'none', md: 'flex' }}>
-            {navLinks.map((link) => {
+            {navLinks.map((link, i) => {
               const active = pathname === link.href
               return (
                 <ChakraLink
@@ -68,12 +64,15 @@ export default function Navbar() {
                   rounded="full"
                   fontSize="sm"
                   fontWeight={active ? '600' : '500'}
-                  color={active ? 'brand.primary' : 'gray.600'}
-                  bg={active ? 'white' : 'transparent'}
-                  boxShadow={active ? '0 1px 3px rgba(17,24,39,0.08)' : 'none'}
-                  _hover={{ color: 'gray.900', bg: 'white', textDecoration: 'none' }}
+                  color={active ? 'brand.paper' : 'gray.700'}
+                  bg={active ? 'brand.ink' : 'transparent'}
+                  _hover={{ textDecoration: 'none', bg: active ? 'brand.ink' : 'blackAlpha.50' }}
                   transition="all 0.15s"
                 >
+                  <Text as="sup" fontFamily="heading" fontStyle="italic" fontSize="10px" mr={1}
+                    color={active ? 'brand.accent' : 'brand.primary'}>
+                    0{i + 1}
+                  </Text>
                   {link.label}
                 </ChakraLink>
               )
@@ -85,17 +84,17 @@ export default function Navbar() {
             href="/contact"
             display={{ base: 'none', md: 'inline-flex' }}
             size="sm"
-            bg="brand.primary"
-            color="white"
-            fontWeight="600"
+            bg="brand.accent"
+            color="brand.ink"
+            fontWeight="700"
             px={5}
-            h="36px"
+            h="38px"
             fontSize="sm"
             rounded="full"
-            _hover={{ bg: 'brand.primaryLight' }}
+            _hover={{ bg: 'brand.ink', color: 'brand.accent' }}
             transition="all 0.15s"
           >
-            Contact
+            Let&apos;s talk
           </Button>
 
           <IconButton
@@ -105,32 +104,34 @@ export default function Navbar() {
             display={{ md: 'none' }}
             onClick={onToggle}
             variant="ghost"
-            color="gray.700"
-            _hover={{ bg: 'blackAlpha.50' }}
+            color="brand.ink"
           />
         </Flex>
 
         {isOpen && (
-          <Box pb={4} display={{ md: 'none' }} borderTop="1px solid" borderColor="blackAlpha.100">
-            <Stack spacing={1} pt={3}>
-              {[...navLinks, { href: '/contact', label: 'Contact' }].map((link) => {
+          <Box pb={5} display={{ md: 'none' }} borderTop="1px solid" borderColor="brand.border">
+            <Stack spacing={0} pt={2}>
+              {[...navLinks, { href: '/contact', label: 'Contact' }].map((link, i) => {
                 const active = pathname === link.href
                 return (
                   <ChakraLink
                     key={link.href}
                     as={Link}
                     href={link.href}
-                    display="block"
-                    px={3}
-                    py={2.5}
-                    rounded="lg"
-                    color={active ? 'brand.primary' : 'gray.700'}
-                    fontWeight={active ? '600' : '500'}
-                    fontSize="md"
-                    bg={active ? 'white' : 'transparent'}
-                    _hover={{ bg: 'white', textDecoration: 'none' }}
+                    display="flex"
+                    alignItems="baseline"
+                    gap={3}
+                    py={3}
+                    borderBottom="1px solid"
+                    borderColor="brand.border"
+                    color={active ? 'brand.primary' : 'brand.ink'}
+                    fontFamily="heading"
+                    fontSize="2xl"
+                    fontWeight="600"
+                    _hover={{ textDecoration: 'none', color: 'brand.primary' }}
                     onClick={onClose}
                   >
+                    <Text as="span" fontStyle="italic" fontSize="sm" color="brand.primary">0{i + 1}</Text>
                     {link.label}
                   </ChakraLink>
                 )

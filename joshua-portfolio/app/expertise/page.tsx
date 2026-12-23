@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Container, Heading, Text, SimpleGrid, Flex, Icon, VStack } from "@chakra-ui/react";
+import { Box, Container, Heading, Text, SimpleGrid, Flex, Grid, Icon } from "@chakra-ui/react";
 import {
   FaDatabase,
   FaChartBar,
@@ -10,7 +10,7 @@ import {
   FaProjectDiagram,
   FaCheck,
 } from "react-icons/fa";
-import { CtaBanner, IconTile, PageHero, Reveal, SECTION_PY, SectionHeader, cardStyle } from "@/components/ui";
+import { CtaBig, IconTile, PageHero, Reveal, SECTION_PY, SectionHeader } from "@/components/ui";
 
 const services = [
   {
@@ -131,69 +131,90 @@ export default function Expertise() {
   return (
     <Box>
       <PageHero
-        eyebrow="Capabilities"
+        index="02"
+        eyebrow="Services"
         title="Expertise &"
-        highlight="Services"
+        highlight="services."
         lead="Technology, data, and M&E capabilities tailored for development organisations working across African food systems."
+        words={services.map((s) => s.title)}
       />
 
-      {/* ── SERVICES ─────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
+      {/* ── SERVICES (numbered rows) ─────────────────────────────── */}
+      <Box py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
+          <SectionHeader index="01" eyebrow="What I offer" title={<>Six ways I <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">help.</Box></>} />
+          <Box borderTop="1px solid" borderColor="brand.ink">
             {services.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 0.05} {...cardStyle}>
-                <IconTile icon={s.icon} />
-                <Heading as="h3" mt={6} fontSize="xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
-                  {s.title}
-                </Heading>
-                <Text mt={3} fontSize="sm" color="gray.600" lineHeight="1.75">{s.description}</Text>
-                <VStack align="stretch" spacing={3} mt={6} pt={6} borderTop="1px solid" borderColor="brand.border">
-                  {s.deliverables.map((d) => (
-                    <Flex key={d} gap={3} align="flex-start">
-                      <Icon as={FaCheck} boxSize={3} color="brand.primary" mt={1} flexShrink={0} />
-                      <Text fontSize="sm" color="gray.700" lineHeight="1.6">{d}</Text>
-                    </Flex>
-                  ))}
-                </VStack>
+              <Reveal key={s.title}>
+                <Grid
+                  templateColumns={{ base: "1fr", lg: "80px 1fr 1fr" }}
+                  gap={{ base: 5, lg: 12 }}
+                  py={{ base: 10, md: 12 }}
+                  borderBottom="1px solid"
+                  borderColor="brand.border"
+                >
+                  <Flex align="center" gap={4} alignSelf="start">
+                    <Text fontFamily="heading" fontStyle="italic" fontSize="2xl" color="brand.primary">0{i + 1}</Text>
+                    <Box display={{ lg: "none" }}><IconTile icon={s.icon} /></Box>
+                  </Flex>
+                  <Box>
+                    <Heading as="h3" fontSize={{ base: "3xl", md: "40px" }} fontWeight="600" letterSpacing="-0.03em" color="brand.ink" lineHeight="1.1">
+                      {s.title}
+                    </Heading>
+                    <Text mt={4} fontSize="md" color="gray.600" lineHeight="1.8" maxW="460px">{s.description}</Text>
+                  </Box>
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacingX={6} spacingY={4} alignSelf="center">
+                    {s.deliverables.map((d) => (
+                      <Flex key={d} gap={3} align="flex-start">
+                        <Flex mt="3px" w={5} h={5} rounded="full" bg="brand.accent" align="center" justify="center" flexShrink={0}>
+                          <Icon as={FaCheck} boxSize="9px" color="brand.ink" />
+                        </Flex>
+                        <Text fontSize="sm" color="gray.800" lineHeight="1.6">{d}</Text>
+                      </Flex>
+                    ))}
+                  </SimpleGrid>
+                </Grid>
               </Reveal>
             ))}
-          </SimpleGrid>
+          </Box>
         </Container>
       </Box>
 
-      {/* ── CLIENTS ──────────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#EAF3EE">
+      {/* ── CLIENTS (dark) ───────────────────────────────────────── */}
+      <Box py={SECTION_PY} bg="brand.forest" color="brand.paper">
         <Container maxW="container.xl">
-          <SectionHeader eyebrow="Clients & Partners" title="Who I Work With" />
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
-            {clients.map((c, i) => (
-              <Reveal key={c.name} delay={(i % 2) * 0.05} {...cardStyle} p={{ base: 7, md: 9 }}>
-                <Heading as="h3" fontSize="2xl" fontWeight="700" color="gray.900" letterSpacing="-0.02em">
-                  {c.name}
-                </Heading>
-                <Text mt={1} fontSize="sm" color="brand.primary" fontWeight="600">{c.full}</Text>
-                <Text mt={4} fontSize="md" color="gray.600" lineHeight="1.75">{c.description}</Text>
-              </Reveal>
+          <SectionHeader index="02" eyebrow="Clients & partners" title="Who I work with." dark />
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={0} borderTop="1px solid" borderLeft={{ md: "1px solid" }} borderColor="whiteAlpha.300">
+            {clients.map((c) => (
+              <Box key={c.name} p={{ base: 8, md: 12 }} borderBottom="1px solid" borderRight={{ md: "1px solid" }} borderColor="whiteAlpha.300"
+                transition="background 0.3s" _hover={{ bg: "whiteAlpha.50" }}>
+                <Heading as="h3" fontSize={{ base: "3xl", md: "44px" }} fontWeight="600" letterSpacing="-0.03em">{c.name}</Heading>
+                <Text mt={2} fontSize="sm" fontWeight="600" color="brand.accent">{c.full}</Text>
+                <Text mt={5} fontSize="md" color="whiteAlpha.700" lineHeight="1.8" maxW="460px">{c.description}</Text>
+              </Box>
             ))}
           </SimpleGrid>
         </Container>
       </Box>
 
       {/* ── FRAMEWORKS ───────────────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="#F5F7F6">
+      <Box py={SECTION_PY} bg="brand.paper">
         <Container maxW="container.xl">
           <SectionHeader
+            index="03"
             align="center"
             eyebrow="Standards"
-            title="Frameworks & Standards"
+            title={<>Frameworks &amp; <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">standards.</Box></>}
             lead="Work aligned with internationally recognised development and M&E standards."
           />
-          <Flex wrap="wrap" justify="center" gap={3} maxW="900px" mx="auto">
-            {frameworks.map((f) => (
+          <Flex wrap="wrap" justify="center" gap={3} maxW="1000px" mx="auto">
+            {frameworks.map((f, i) => (
               <Text
-                key={f} px={5} py={2.5} rounded="full" bg="white" border="1px solid" borderColor="brand.border"
-                fontSize="sm" fontWeight="500" color="gray.800"
+                key={f} px={{ base: 5, md: 7 }} py={{ base: 3, md: 4 }} rounded="full"
+                fontFamily="heading" fontSize={{ base: "lg", md: "2xl" }} fontStyle={i % 3 === 1 ? "italic" : "normal"}
+                bg={i % 4 === 0 ? "brand.ink" : i % 4 === 2 ? "brand.accent" : "transparent"}
+                color={i % 4 === 0 ? "brand.paper" : "brand.ink"}
+                border="1px solid" borderColor="brand.ink"
               >
                 {f}
               </Text>
@@ -202,7 +223,7 @@ export default function Expertise() {
         </Container>
       </Box>
 
-      <CtaBanner title="Need these capabilities for" highlight="your program?" bg="#EAF3EE" />
+      <CtaBig title="Need these capabilities" highlight="for your program?" />
     </Box>
   );
 }

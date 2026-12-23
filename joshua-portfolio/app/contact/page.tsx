@@ -20,8 +20,8 @@ import {
   Button,
   useToast,
 } from "@chakra-ui/react";
-import { FaLinkedin, FaGithub, FaEnvelope, FaArrowRight, FaCheck, FaMapMarkerAlt, FaClock } from "react-icons/fa";
-import { PageHero, SECTION_PY, cardStyle } from "@/components/ui";
+import { FaLinkedin, FaGithub, FaEnvelope, FaArrowRight, FaCheck } from "react-icons/fa";
+import { Eyebrow } from "@/components/ui";
 
 interface FormData {
   name: string;
@@ -115,146 +115,136 @@ export default function Contact() {
   };
 
   const inputStyles = {
-    bg: "white",
-    borderColor: "gray.300",
-    _hover: { borderColor: "gray.400" },
-    _focus: { borderColor: "brand.primary", boxShadow: "0 0 0 1px #047857" },
-    color: "gray.900",
-    fontSize: "md",
-    h: "50px",
-    rounded: "xl",
+    bg: "transparent",
+    border: "none",
+    borderBottom: "1px solid",
+    borderColor: "brand.ink",
+    rounded: "none",
+    px: 0,
+    h: "52px",
+    fontSize: "lg",
+    color: "brand.ink",
+    _placeholder: { color: "gray.400" },
+    _hover: { borderColor: "brand.primary" },
+    _focus: { borderColor: "brand.primary", boxShadow: "0 1px 0 0 #047857" },
   };
-  const labelStyles = { fontSize: "sm", fontWeight: "600", color: "gray.700", mb: 2 };
+  const labelStyles = { fontSize: "xs", fontWeight: "700", letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "gray.500", mb: 0 };
 
   return (
-    <Box>
-      <PageHero
-        eyebrow="Let's Talk"
-        title="Get In"
-        highlight="Touch"
-        lead="Whether you're looking for a technology partner or want to discuss agricultural data systems — I'd love to connect."
-      />
+    <Box bg="brand.paper" pt={16}>
+      <Grid templateColumns={{ base: "1fr", lg: "5fr 7fr" }} minH={{ lg: "calc(100vh - 64px)" }}>
+        {/* Left: dark panel */}
+        <GridItem bg="brand.forest" color="brand.paper" position="relative" overflow="hidden">
+          <Box position="absolute" left="-140px" bottom="-140px" w="420px" h="420px" rounded="full" border="1px solid" borderColor="whiteAlpha.200" />
+          <Box position="absolute" left="-60px" bottom="-60px" w="260px" h="260px" rounded="full" border="1px solid" borderColor="whiteAlpha.100" />
+          <Box position="relative" px={{ base: 6, md: 12, xl: 16 }} py={{ base: 16, md: 20 }} maxW="620px" ml="auto">
+            <Eyebrow index="05" label="Contact" dark />
+            <Heading as="h1" mt={8} fontSize={{ base: "64px", md: "104px" }} fontWeight="700" letterSpacing="-0.055em" lineHeight="0.9">
+              Let&apos;s <Box as="span" fontStyle="italic" fontWeight="500" color="brand.accent">talk.</Box>
+            </Heading>
+            <Text mt={8} fontSize="lg" color="whiteAlpha.800" lineHeight="1.7" maxW="440px">
+              Whether you&apos;re looking for a technology partner or want to discuss agricultural data systems —
+              I&apos;d love to connect.
+            </Text>
 
-      <Box py={SECTION_PY} bg="#F5F7F6">
-        <Container maxW="container.xl">
-          <Grid templateColumns={{ base: "1fr", lg: "1fr 380px" }} gap={{ base: 10, lg: 12 }} alignItems="start">
-            {/* Form */}
-            <GridItem>
-              <Box {...cardStyle} p={{ base: 7, md: 10 }} _hover={undefined}>
-                <Heading as="h2" fontSize="2xl" fontWeight="800" color="gray.900" letterSpacing="-0.02em">
-                  Send a Message
-                </Heading>
-                <Text mt={2} fontSize="md" color="gray.500">
-                  Fill in the form and I&apos;ll get back to you within 48 hours.
-                </Text>
+            <Text as="a" href="mailto:opportunityjobs290@gmail.com" display="inline-block" mt={10}
+              fontFamily="heading" fontSize={{ base: "xl", md: "2xl" }} color="brand.paper"
+              borderBottom="2px solid" borderColor="brand.accent" pb={1} _hover={{ color: "brand.accent" }}>
+              opportunityjobs290@gmail.com
+            </Text>
 
-                <Box as="form" onSubmit={handleSubmit} mt={8}>
-                  <VStack spacing={5} align="stretch">
-                    <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5}>
-                      <FormControl isRequired>
-                        <FormLabel {...labelStyles}>Full Name</FormLabel>
-                        <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" {...inputStyles} />
-                      </FormControl>
-                      <FormControl>
-                        <FormLabel {...labelStyles}>Organisation</FormLabel>
-                        <Input name="organisation" value={formData.organisation} onChange={handleChange} placeholder="Organisation or company" {...inputStyles} />
-                      </FormControl>
-                    </SimpleGrid>
-                    <FormControl isRequired>
-                      <FormLabel {...labelStyles}>Email Address</FormLabel>
-                      <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="your.email@organisation.org" {...inputStyles} />
-                    </FormControl>
-                    <FormControl isRequired>
-                      <FormLabel {...labelStyles}>Enquiry Type</FormLabel>
-                      <Select name="subject" value={formData.subject} onChange={handleChange} placeholder="Select enquiry type" {...inputStyles}>
-                        <option value="Consultancy / Project">Consultancy / Project</option>
-                        <option value="M&E System Design">M&amp;E System Design</option>
-                        <option value="Data Systems & Analytics">Data Systems &amp; Analytics</option>
-                        <option value="Tech Product Development">Tech Product Development</option>
-                        <option value="Partnership / Collaboration">Partnership / Collaboration</option>
-                        <option value="General Enquiry">General Enquiry</option>
-                      </Select>
-                    </FormControl>
-                    <FormControl isRequired>
-                      <FormLabel {...labelStyles}>Message</FormLabel>
-                      <Textarea
-                        name="message" value={formData.message} onChange={handleChange}
-                        placeholder="Describe your project, program context, or enquiry…"
-                        {...inputStyles} h="auto" minH="160px" py={4} resize="vertical"
-                      />
-                    </FormControl>
-                    <Button
-                      type="submit" isLoading={isSubmitting} loadingText="Sending…"
-                      mt={2} h="54px" rounded="full" bg="brand.primary" color="white" fontSize="md" fontWeight="600"
-                      rightIcon={<FaArrowRight size={12} />}
-                      _hover={{ bg: "brand.primaryLight" }}
-                    >
-                      Send Message
-                    </Button>
-                  </VStack>
-                </Box>
+            <Flex gap={2} mt={8}>
+              {socialLinks.map((s) => (
+                <Flex key={s.label} as="a" href={s.href} aria-label={s.label}
+                  target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
+                  w="44px" h="44px" rounded="full" border="1px solid" borderColor="whiteAlpha.400" align="center" justify="center"
+                  color="brand.paper" _hover={{ bg: "brand.accent", color: "brand.ink", borderColor: "brand.accent" }} transition="all 0.2s">
+                  <Icon as={s.icon} boxSize={4} />
+                </Flex>
+              ))}
+            </Flex>
+
+            <SimpleGrid columns={2} spacing={6} mt={14} pt={8} borderTop="1px solid" borderColor="whiteAlpha.300">
+              <Box>
+                <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="whiteAlpha.500">Based in</Text>
+                <Text mt={2} fontSize="md">Kigali, Rwanda</Text>
+                <Text fontSize="sm" color="whiteAlpha.600">Open to remote &amp; travel</Text>
               </Box>
-            </GridItem>
+              <Box>
+                <Text fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase" color="whiteAlpha.500">Response</Text>
+                <Text mt={2} fontSize="md">Within 48 hours</Text>
+                <Text fontSize="sm" color="whiteAlpha.600">EAT (UTC+3)</Text>
+              </Box>
+            </SimpleGrid>
+          </Box>
+        </GridItem>
 
-            {/* Sidebar */}
-            <GridItem>
-              <VStack spacing={6} align="stretch">
-                <Box {...cardStyle} _hover={undefined}>
-                  <Text fontSize="xs" fontWeight="700" color="gray.400" letterSpacing="widest" textTransform="uppercase">Connect</Text>
-                  <VStack align="stretch" spacing={1} mt={4}>
-                    {socialLinks.map((s) => (
-                      <Flex
-                        key={s.label} as="a" href={s.href}
-                        target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                        align="center" gap={4} p={3} mx={-3} rounded="xl"
-                        _hover={{ bg: "gray.50" }} transition="background 0.15s" role="group"
-                      >
-                        <Flex w={10} h={10} rounded="full" bg="#ECFDF5" align="center" justify="center" flexShrink={0}>
-                          <Icon as={s.icon} boxSize={4} color="brand.primary" />
-                        </Flex>
-                        <Box flex={1} minW={0}>
-                          <Text fontSize="sm" fontWeight="600" color="gray.900">{s.label}</Text>
-                          <Text fontSize="sm" color="gray.500" noOfLines={1}>{s.value}</Text>
-                        </Box>
-                        <Icon as={FaArrowRight} boxSize={3} color="gray.300" _groupHover={{ color: "brand.primary" }} />
+        {/* Right: form */}
+        <GridItem>
+          <Container maxW="760px" px={{ base: 6, md: 12, xl: 16 }} py={{ base: 16, md: 20 }} mx={0}>
+            <Heading as="h2" fontSize={{ base: "3xl", md: "44px" }} fontWeight="700" letterSpacing="-0.04em" color="brand.ink">
+              Send a <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">message.</Box>
+            </Heading>
+            <Text mt={3} fontSize="md" color="gray.600">Fill in the form and I&apos;ll get back to you within 48 hours.</Text>
+
+            <Box as="form" onSubmit={handleSubmit} mt={12}>
+              <VStack spacing={9} align="stretch">
+                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={9}>
+                  <FormControl isRequired>
+                    <FormLabel {...labelStyles}>Full name</FormLabel>
+                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" {...inputStyles} />
+                  </FormControl>
+                  <FormControl>
+                    <FormLabel {...labelStyles}>Organisation</FormLabel>
+                    <Input name="organisation" value={formData.organisation} onChange={handleChange} placeholder="Organisation or company" {...inputStyles} />
+                  </FormControl>
+                </SimpleGrid>
+                <FormControl isRequired>
+                  <FormLabel {...labelStyles}>Email address</FormLabel>
+                  <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="your.email@organisation.org" {...inputStyles} />
+                </FormControl>
+                <FormControl isRequired>
+                  <FormLabel {...labelStyles}>Enquiry type</FormLabel>
+                  <Select name="subject" value={formData.subject} onChange={handleChange} placeholder="Select enquiry type" {...inputStyles}>
+                    <option value="Consultancy / Project">Consultancy / Project</option>
+                    <option value="M&E System Design">M&amp;E System Design</option>
+                    <option value="Data Systems & Analytics">Data Systems &amp; Analytics</option>
+                    <option value="Tech Product Development">Tech Product Development</option>
+                    <option value="Partnership / Collaboration">Partnership / Collaboration</option>
+                    <option value="General Enquiry">General Enquiry</option>
+                  </Select>
+                </FormControl>
+                <FormControl isRequired>
+                  <FormLabel {...labelStyles}>Message</FormLabel>
+                  <Textarea
+                    name="message" value={formData.message} onChange={handleChange}
+                    placeholder="Describe your project, program context, or enquiry…"
+                    {...inputStyles} h="auto" minH="140px" py={3} resize="vertical"
+                  />
+                </FormControl>
+                <Flex justify="space-between" align="center" gap={6} wrap="wrap" pt={2}>
+                  <VStack align="flex-start" spacing={2}>
+                    {openTo.slice(0, 3).map((o) => (
+                      <Flex key={o} gap={2} align="center">
+                        <Icon as={FaCheck} boxSize="10px" color="brand.primary" />
+                        <Text fontSize="sm" color="gray.600">{o}</Text>
                       </Flex>
                     ))}
                   </VStack>
-                </Box>
-
-                <Box {...cardStyle} _hover={undefined}>
-                  <Text fontSize="xs" fontWeight="700" color="gray.400" letterSpacing="widest" textTransform="uppercase">Availability</Text>
-                  <VStack align="stretch" spacing={4} mt={5}>
-                    <Flex gap={3} align="center">
-                      <Box w={2.5} h={2.5} rounded="full" bg="brand.status" mx={0.5} />
-                      <Text fontSize="sm" color="gray.800"><b>Available</b> for consultancy &amp; advisory roles</Text>
-                    </Flex>
-                    <Flex gap={3} align="center">
-                      <Icon as={FaMapMarkerAlt} boxSize={3.5} color="gray.400" />
-                      <Text fontSize="sm" color="gray.800">Kigali, Rwanda · open to remote &amp; travel</Text>
-                    </Flex>
-                    <Flex gap={3} align="center">
-                      <Icon as={FaClock} boxSize={3.5} color="gray.400" />
-                      <Text fontSize="sm" color="gray.800">Responds within 48h · EAT (UTC+3)</Text>
-                    </Flex>
-                  </VStack>
-                  <Text mt={7} pt={6} borderTop="1px solid" borderColor="brand.border" fontSize="xs" fontWeight="700" color="gray.400" letterSpacing="widest" textTransform="uppercase">
-                    Open To
-                  </Text>
-                  <VStack align="stretch" spacing={3} mt={4}>
-                    {openTo.map((item) => (
-                      <Flex key={item} gap={3} align="flex-start">
-                        <Icon as={FaCheck} boxSize={3} color="brand.primary" mt={1} flexShrink={0} />
-                        <Text fontSize="sm" color="gray.700" lineHeight="1.6">{item}</Text>
-                      </Flex>
-                    ))}
-                  </VStack>
-                </Box>
+                  <Button
+                    type="submit" isLoading={isSubmitting} loadingText="Sending…"
+                    h="60px" px={10} rounded="full" bg="brand.ink" color="brand.paper" fontSize="md" fontWeight="600"
+                    rightIcon={<FaArrowRight size={12} />}
+                    _hover={{ bg: "brand.accent", color: "brand.ink" }} transition="all 0.2s"
+                  >
+                    Send message
+                  </Button>
+                </Flex>
               </VStack>
-            </GridItem>
-          </Grid>
-        </Container>
-      </Box>
+            </Box>
+          </Container>
+        </GridItem>
+      </Grid>
     </Box>
   );
 }

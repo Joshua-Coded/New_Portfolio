@@ -8,31 +8,35 @@ const config = {
 const theme = extendTheme({
   config,
   colors: {
-    // "Modern emerald" — one brand hue (emerald) on white, charcoal text and
-    // dark surfaces. secondary/accent stay as emerald shades on purpose so the
-    // site never mixes in other hues.
     brand: {
-      primary: '#047857',      // forest green — CTAs, hero emphasis word, links
-      primaryDark: '#065F46',  // gradient/hover start, or accent text on light bg
-      primaryLight: '#047857', // gradient/hover end, lighter tint
-      primaryTint: '#6EE7B7',  // light green for text/icons on dark surfaces
-      secondary: '#047857',    // harvest red — secondary accent
+      // Editorial palette: warm paper, deep forest, ink, one vivid lime accent.
+      primary: '#047857',      // emerald — links, highlights on light
+      primaryDark: '#065F46',
+      primaryLight: '#059669',
+      primaryTint: '#6EE7B7',
+      secondary: '#059669',
       secondaryDark: '#065F46',
-      secondaryLight: '#10B981', // logo orange — warm end of brand gradients
-      accent: '#34D399',       // logo gold — highlights on dark surfaces
-      navy: '#111827',         // deep slate-green dark surface (logo wordmark)
-      navyLight: '#1F2937',
-      surface: '#F9FAFB',      // warm off-white base
-      muted: '#4B5563',        // muted text
-      border: '#E5E7EB',       // warm border/divider
-      status: '#10B981',       // leaf green — "available" status dot only
+      secondaryLight: '#10B981',
+      accent: '#C6F35E',       // lime — sparing highlights on dark surfaces
+      forest: '#053B2C',       // deep forest blocks
+      ink: '#0B1411',          // near-black text / darkest surface
+      navy: '#0B1411',
+      navyLight: '#16211D',
+      paper: '#F6F5F0',        // warm off-white base
+      mint: '#E6F0EA',
+      surface: '#F6F5F0',
+      muted: '#5B635F',
+      border: '#E2E0D8',       // warm hairline
+      status: '#22C55E',
     },
   },
   styles: {
     global: {
+      '@keyframes spin': { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
+      '@keyframes marquee': { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       body: {
-        bg: '#F5F7F6',
-        color: '#111827',
+        bg: '#F6F5F0',
+        color: '#0B1411',
         fontFamily: `var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
       },
       '*::selection': {

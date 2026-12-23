@@ -1,215 +1,58 @@
 'use client'
 
-// Shared design-system pieces. Every page uses these so section headings,
-// cards and calls-to-action look identical across the site.
+// Shared design system — "editorial × data".
+// Warm paper, deep forest, ink text, one lime accent. Oversized serif type,
+// numbered chapters, marquees and bento grids. Every page is built from these.
 
-import { Box, Button, Container, Heading, HStack, Text, VStack, BoxProps, Flex, Icon, SimpleGrid, Grid } from '@chakra-ui/react'
+import {
+  Box,
+  BoxProps,
+  Button,
+  Container,
+  Flex,
+  Heading,
+  Icon,
+  Text,
+} from '@chakra-ui/react'
 import { motion } from 'framer-motion'
-import type { IconType } from 'react-icons'
-import { AnimatedCounter } from '@/components/AnimatedCounter'
 import Link from 'next/link'
-import { FaArrowRight } from 'react-icons/fa'
 import type { ReactNode } from 'react'
+import type { IconType } from 'react-icons'
+import { FaArrowRight } from 'react-icons/fa'
 
-/** Page backgrounds. Dark headers on top, tinted (never plain white) sections below. */
-export const BG = { light: '#F5F7F6', mint: '#EAF3EE', dark: '#0B1120' }
-
-/** Light "aurora" header: soft emerald/teal glows with a faint warm touch. */
-export const heroBase = '#F3F8F5'
-export const heroMesh =
-  'radial-gradient(45% 65% at 88% 8%, rgba(16,185,129,0.22) 0%, transparent 70%), radial-gradient(40% 55% at 55% -10%, rgba(45,212,191,0.16) 0%, transparent 70%), radial-gradient(40% 60% at 0% 100%, rgba(251,191,36,0.10) 0%, transparent 70%)'
-
-/** Fine dot texture that fades out toward the bottom of a header. */
-export function HeroTexture() {
-  return (
-    <>
-      <Box position="absolute" inset={0} pointerEvents="none" bgImage={heroMesh} />
-      <Box
-        position="absolute" inset={0} pointerEvents="none"
-        bgImage="radial-gradient(rgba(4,120,87,0.13) 1px, transparent 1px)" bgSize="22px 22px"
-        sx={{ maskImage: 'linear-gradient(to bottom, black 0%, transparent 85%)', WebkitMaskImage: 'linear-gradient(to bottom, black 0%, transparent 85%)' }}
-      />
-    </>
-  )
+export const C = {
+  paper: '#F6F5F0',
+  mint: '#E6F0EA',
+  forest: '#053B2C',
+  ink: '#0B1411',
+  lime: '#C6F35E',
+  emerald: '#047857',
+  border: '#E2E0D8',
 }
 
-/** Vertical rhythm for every full-width section. */
-export const SECTION_PY = { base: 16, md: 20 }
+export const SECTION_PY = { base: 20, md: 28 }
 
-/** One card style for the whole site. Spread onto a Box / MotionBox. */
+/** One card style for the whole site. */
 export const cardStyle: BoxProps = {
   bg: 'white',
   borderWidth: '1px',
   borderColor: 'brand.border',
-  rounded: '2xl',
-  p: { base: 6, md: 7 },
-  transition: 'all 0.25s ease',
-  _hover: {
-    transform: 'translateY(-4px)',
-    borderColor: 'rgba(4,120,87,0.35)',
-    boxShadow: '0 20px 48px rgba(17,24,39,0.08)',
-  },
+  rounded: '3xl',
+  p: { base: 7, md: 8 },
+  transition: 'all 0.3s ease',
+  _hover: { transform: 'translateY(-4px)', boxShadow: '0 24px 60px rgba(11,20,17,0.08)' },
 }
-
-/**
- * Eyebrow + title + optional lead and action link. The only section-heading style.
- * Left-aligned headers use a two-column layout on desktop: title on the left,
- * lead + action on the right, sharing a bottom baseline, so no space is wasted.
- */
-export function SectionHeader({
-  eyebrow,
-  title,
-  lead,
-  action,
-  align = 'left',
-  dark = false,
-  mb = { base: 10, md: 14 },
-}: {
-  eyebrow: string
-  title: ReactNode
-  lead?: ReactNode
-  action?: { label: string; href: string }
-  align?: 'left' | 'center'
-  dark?: boolean
-  mb?: BoxProps['mb']
-}) {
-  const eyebrowEl = (
-    <Text
-      fontSize="xs" fontWeight="700" letterSpacing="widest" textTransform="uppercase" mb={4}
-      color={dark ? 'brand.primaryTint' : 'brand.primary'}
-    >
-      {eyebrow}
-    </Text>
-  )
-  const titleEl = (
-    <Heading
-      as="h2" fontSize={{ base: '3xl', md: '44px' }} fontWeight="800" letterSpacing="-0.03em" lineHeight="1.1"
-      color={dark ? 'white' : 'gray.900'}
-    >
-      {title}
-    </Heading>
-  )
-  const actionEl = action && (
-    <Flex
-      as={Link} href={action.href} display="inline-flex" alignItems="center" gap={2}
-      fontSize="sm" fontWeight="600" color="brand.primary"
-      _hover={{ gap: 3 }} transition="gap 0.15s"
-    >
-      {action.label} <FaArrowRight size={11} />
-    </Flex>
-  )
-
-  if (align === 'center') {
-    return (
-      <Box textAlign="center" mb={mb} maxW="640px" mx="auto">
-        {eyebrowEl}
-        {titleEl}
-        {lead && <Text mt={5} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
-      </Box>
-    )
-  }
-
-  // Stacked: eyebrow, title, lead read top-to-bottom; the action link sits on
-  // the right, aligned with the bottom of the title block.
-  return (
-    <Flex mb={mb} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={5}>
-      <Box maxW="680px">
-        {eyebrowEl}
-        {titleEl}
-        {lead && <Text mt={4} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" color={dark ? 'gray.400' : 'gray.600'}>{lead}</Text>}
-      </Box>
-      {action && <Box flexShrink={0} pb={1}>{actionEl}</Box>}
-    </Flex>
-  )
-}
-
-/** The closing call-to-action used at the bottom of every page. */
-export function CtaBanner({
-  title = 'Ready to work',
-  highlight = 'together?',
-  text = 'Open to consultancy engagements, partnerships, and advisory roles with development organisations across Africa.',
-  primary = { label: 'Start a Conversation', href: '/contact' },
-  secondary = { label: 'View My Work', href: '/projects' },
-  bg = BG.mint,
-}: {
-  title?: string
-  highlight?: string
-  text?: string
-  primary?: { label: string; href: string }
-  secondary?: { label: string; href: string } | null
-  bg?: string
-}) {
-  return (
-    <Box py={SECTION_PY} bg={bg}>
-      <Container maxW="container.xl">
-        <Box
-          bg="brand.navy" rounded="3xl" p={{ base: 10, md: 16 }}
-          position="relative" overflow="hidden" textAlign="center"
-        >
-          <Box
-            position="absolute" inset={0} pointerEvents="none"
-            bgImage="radial-gradient(ellipse 60% 70% at 50% 0%, rgba(4,120,87,0.3) 0%, transparent 65%)"
-          />
-          <Box
-            position="absolute" inset={0} pointerEvents="none" bgSize="40px 40px"
-            bgImage="linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)"
-          />
-          <VStack spacing={6} position="relative">
-            <Text
-              px={4} py={1.5} rounded="full" bg="whiteAlpha.100" color="gray.300"
-              fontSize="xs" fontWeight="600" letterSpacing="wide" textTransform="uppercase"
-              border="1px solid rgba(255,255,255,0.08)"
-            >
-              Open to Engagements
-            </Text>
-            <Heading
-              as="h2" fontSize={{ base: '3xl', md: '48px' }} fontWeight="800" color="white"
-              letterSpacing="-0.03em" lineHeight="1.1" maxW="640px"
-            >
-              {title}{' '}
-              <Box as="span" color="brand.primaryTint" fontStyle="italic">{highlight}</Box>
-            </Heading>
-            <Text fontSize="md" color="gray.400" maxW="460px" lineHeight="1.8">{text}</Text>
-            <HStack spacing={4} flexWrap="wrap" justify="center" pt={2}>
-              <Button
-                as={Link} href={primary.href} size="lg" bg="brand.primary" color="white"
-                px={8} h="52px" fontSize="sm" fontWeight="700" rightIcon={<FaArrowRight size={12} />}
-                _hover={{ bg: 'brand.primaryLight', transform: 'translateY(-2px)', boxShadow: '0 12px 32px rgba(4,120,87,0.45)' }}
-                transition="all 0.2s"
-              >
-                {primary.label}
-              </Button>
-              {secondary && (
-                <Button
-                  as={Link} href={secondary.href} size="lg" variant="outline"
-                  borderColor="whiteAlpha.300" color="gray.200" px={8} h="52px" fontSize="sm"
-                  _hover={{ borderColor: 'whiteAlpha.500', color: 'white', bg: 'whiteAlpha.100' }}
-                  transition="all 0.2s"
-                >
-                  {secondary.label}
-                </Button>
-              )}
-            </HStack>
-          </VStack>
-        </Box>
-      </Container>
-    </Box>
-  )
-}
-
-// ── More shared pieces ───────────────────────────────────────────────
-
 
 const MotionDiv = motion(Box)
 
-/** Gentle slide-up on scroll. Content is always visible (never starts hidden). */
+/** Gentle slide-up on scroll. Content is never hidden. */
 export function Reveal({ children, delay = 0, ...rest }: BoxProps & { delay?: number }) {
   return (
     <MotionDiv
-      initial={{ y: 18 }}
+      initial={{ y: 22 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] } as never}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] } as never}
       {...rest}
     >
       {children}
@@ -217,90 +60,204 @@ export function Reveal({ children, delay = 0, ...rest }: BoxProps & { delay?: nu
   )
 }
 
-/** Header for every inner page: eyebrow, big title, lead, optional right-hand slot. */
-export function PageHero({
-  eyebrow, title, highlight, lead, aside,
-}: {
-  eyebrow: string; title: string; highlight?: string; lead: ReactNode; aside?: ReactNode
-}) {
+/** "(02) — Services" chapter label. */
+export function Eyebrow({ index, label, dark = false }: { index?: string; label: string; dark?: boolean }) {
   return (
-    <Box position="relative" bg={heroBase} pt={{ base: 32, md: 44 }} pb={{ base: 16, md: 24 }} overflow="hidden" borderBottom="1px solid" borderColor="brand.border">
-      <HeroTexture />
-      {/* Signature ripple rings, echoing the home page portrait */}
-      {[360, 520, 680].map((d, i) => (
-        <Box
-          key={d} position="absolute" top="55%" right="6%" w={`${d}px`} h={`${d}px`}
-          transform="translate(50%, -50%)" rounded="full" pointerEvents="none"
-          border="1px solid" borderColor={`rgba(4,120,87,${0.18 - i * 0.05})`}
-          display={{ base: 'none', lg: 'block' }}
-        />
-      ))}
-      <Container maxW="container.xl" position="relative">
-        <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={8}>
-          <Box maxW="760px">
-            <Text fontSize="xs" fontWeight="700" color="brand.primary" letterSpacing="widest" textTransform="uppercase" mb={5}>
-              {eyebrow}
+    <Flex align="center" gap={3} fontSize="xs" fontWeight="700" letterSpacing="0.18em" textTransform="uppercase"
+      color={dark ? 'brand.accent' : 'brand.primary'}>
+      {index && <Text as="span" fontFamily="heading" fontSize="sm" letterSpacing="0" fontStyle="italic">({index})</Text>}
+      {index && <Box w="28px" h="1px" bg="currentColor" opacity={0.5} />}
+      <Text as="span">{label}</Text>
+    </Flex>
+  )
+}
+
+/** Big serif words scrolling across the page, separated by ✦. */
+export function WordMarquee({
+  words,
+  tone = 'forest',
+  size = 'lg',
+}: {
+  words: string[]
+  tone?: 'forest' | 'lime' | 'paper'
+  size?: 'md' | 'lg'
+}) {
+  const bg = tone === 'forest' ? C.forest : tone === 'lime' ? C.lime : C.paper
+  const fg = tone === 'forest' ? C.paper : C.ink
+  const star = tone === 'forest' ? C.lime : C.emerald
+  const row = [...words, ...words, ...words, ...words]
+  return (
+    <Box bg={bg} overflow="hidden" py={size === 'lg' ? { base: 5, md: 7 } : 4}
+      borderY={tone === 'paper' ? '1px solid' : 'none'} borderColor="brand.border">
+      <Flex w="max-content" sx={{ animation: 'marquee 50s linear infinite' }}>
+        {row.map((w, i) => (
+          <Flex key={i} align="center" flexShrink={0}>
+            <Text fontFamily="heading" fontStyle={i % 2 ? 'italic' : 'normal'} whiteSpace="nowrap"
+              fontSize={size === 'lg' ? { base: '3xl', md: '5xl' } : { base: 'xl', md: '2xl' }}
+              fontWeight="600" color={fg} letterSpacing="-0.02em" px={{ base: 5, md: 8 }}>
+              {w}
             </Text>
-            <Heading as="h1" fontSize={{ base: '48px', md: '76px' }} fontWeight="800" color="gray.900" letterSpacing="-0.04em" lineHeight="1">
-              {title}
-              {highlight && <>{' '}<Box as="span" color="brand.primary" fontStyle="italic">{highlight}</Box></>}
-            </Heading>
-            <Text mt={7} fontSize={{ base: 'lg', md: 'xl' }} color="gray.600" lineHeight="1.7" maxW="620px">
-              {lead}
-            </Text>
-          </Box>
-          {aside}
-        </Flex>
-      </Container>
+            <Text color={star} fontSize={size === 'lg' ? '2xl' : 'lg'}>✦</Text>
+          </Flex>
+        ))}
+      </Flex>
     </Box>
   )
 }
 
-/** Square emerald icon tile used in every card. */
-export function IconTile({ icon, dark = false }: { icon: IconType; dark?: boolean }) {
+/** Circular text that slowly rotates — a signature badge. */
+export function RotatingBadge({ text, size = 132, center }: { text: string; size?: number; center?: ReactNode }) {
+  const id = 'badge-circle'
+  return (
+    <Box position="relative" w={`${size}px`} h={`${size}px`} rounded="full" bg="brand.accent"
+      boxShadow="0 16px 40px rgba(11,20,17,0.18)">
+      <Box as="svg" viewBox="0 0 100 100" w="full" h="full" sx={{ animation: 'spin 18s linear infinite' }}>
+        <defs>
+          <path id={id} d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+        </defs>
+        <text fontSize="8.6" fontWeight="700" letterSpacing="2.2" fill={C.ink}>
+          <textPath href={`#${id}`}>{text.toUpperCase()}</textPath>
+        </text>
+      </Box>
+      <Flex position="absolute" inset={0} align="center" justify="center" color="brand.ink" fontSize="xl">
+        {center ?? '✦'}
+      </Flex>
+    </Box>
+  )
+}
+
+/** Header for every inner page: chapter label, giant title, lead, word band. */
+export function PageHero({
+  index, eyebrow, title, highlight, lead, aside, words,
+}: {
+  index: string; eyebrow: string; title: string; highlight?: string; lead: ReactNode; aside?: ReactNode; words?: string[]
+}) {
+  return (
+    <>
+      <Box bg="brand.paper" pt={{ base: 32, md: 44 }} pb={{ base: 14, md: 20 }} position="relative" overflow="hidden">
+        <Container maxW="container.xl" position="relative">
+          <Eyebrow index={index} label={eyebrow} />
+          <Heading as="h1" mt={8} fontSize={{ base: '56px', md: '96px', lg: '120px' }} fontWeight="700"
+            color="brand.ink" letterSpacing="-0.05em" lineHeight="0.92">
+            {title}
+            {highlight && <>{' '}<Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">{highlight}</Box></>}
+          </Heading>
+          <Flex mt={{ base: 10, md: 14 }} pt={8} borderTop="1px solid" borderColor="brand.ink"
+            direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={8}>
+            <Text fontSize={{ base: 'lg', md: 'xl' }} color="gray.700" lineHeight="1.65" maxW="600px">{lead}</Text>
+            {aside}
+          </Flex>
+        </Container>
+      </Box>
+      {words && <WordMarquee words={words} tone="forest" size="md" />}
+    </>
+  )
+}
+
+/** Section heading: chapter label, big title, optional lead and action link. */
+export function SectionHeader({
+  index, eyebrow, title, lead, action, dark = false, align = 'left', mb = { base: 12, md: 16 },
+}: {
+  index?: string
+  eyebrow: string
+  title: ReactNode
+  lead?: ReactNode
+  action?: { label: string; href: string }
+  dark?: boolean
+  align?: 'left' | 'center'
+  mb?: BoxProps['mb']
+}) {
+  const centered = align === 'center'
+  return (
+    <Flex mb={mb} direction={{ base: 'column', md: centered ? 'column' : 'row' }} justify="space-between"
+      align={centered ? 'center' : { base: 'flex-start', md: 'flex-end' }} textAlign={centered ? 'center' : 'left'} gap={6}>
+      <Box maxW="760px">
+        <Flex justify={centered ? 'center' : 'flex-start'}><Eyebrow index={index} label={eyebrow} dark={dark} /></Flex>
+        <Heading as="h2" mt={5} fontSize={{ base: '40px', md: '64px' }} fontWeight="700" letterSpacing="-0.04em" lineHeight="1"
+          color={dark ? 'brand.paper' : 'brand.ink'}>
+          {title}
+        </Heading>
+        {lead && (
+          <Text mt={6} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.7" maxW="580px" mx={centered ? 'auto' : undefined}
+            color={dark ? 'whiteAlpha.700' : 'gray.600'}>
+            {lead}
+          </Text>
+        )}
+      </Box>
+      {action && <ArrowLink href={action.href} dark={dark}>{action.label}</ArrowLink>}
+    </Flex>
+  )
+}
+
+/** Pill link with an arrow that slides on hover. */
+export function ArrowLink({ href, children, dark = false, external = false }: { href: string; children: ReactNode; dark?: boolean; external?: boolean }) {
   return (
     <Flex
-      w="44px" h="44px" rounded="xl" align="center" justify="center" flexShrink={0}
-      bg={dark ? 'rgba(52,211,153,0.12)' : '#ECFDF5'}
+      as={external ? 'a' : Link} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+      display="inline-flex" align="center" gap={3} flexShrink={0} role="group"
+      px={6} h="48px" rounded="full" border="1px solid" fontSize="sm" fontWeight="600"
+      borderColor={dark ? 'whiteAlpha.400' : 'brand.ink'} color={dark ? 'brand.paper' : 'brand.ink'}
+      _hover={{ bg: dark ? 'brand.accent' : 'brand.ink', color: dark ? 'brand.ink' : 'brand.paper', borderColor: dark ? 'brand.accent' : 'brand.ink' }}
+      transition="all 0.25s"
     >
-      <Icon as={icon} boxSize="18px" color={dark ? 'brand.accent' : 'brand.primary'} />
+      {children}
+      <Box as={FaArrowRight} boxSize="11px" transition="transform 0.25s" _groupHover={{ transform: 'translateX(4px)' }} />
+    </Flex>
+  )
+}
+
+/** Square icon tile. */
+export function IconTile({ icon, dark = false }: { icon: IconType; dark?: boolean }) {
+  return (
+    <Flex w="48px" h="48px" rounded="2xl" align="center" justify="center" flexShrink={0}
+      bg={dark ? 'brand.accent' : 'brand.mint'}>
+      <Icon as={icon} boxSize="18px" color={dark ? 'brand.ink' : 'brand.primary'} />
     </Flex>
   )
 }
 
 /** Small skill / technology pill. */
-export function Tag({ children }: { children: ReactNode }) {
+export function Tag({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
-    <Text as="span" display="inline-block" px={3} py={1} rounded="full" bg="gray.100" color="gray.700" fontSize="xs" fontWeight="500">
+    <Text as="span" display="inline-block" px={3} py={1} rounded="full" fontSize="xs" fontWeight="500"
+      bg={dark ? 'whiteAlpha.100' : 'brand.paper'} color={dark ? 'whiteAlpha.800' : 'gray.700'}
+      border="1px solid" borderColor={dark ? 'whiteAlpha.200' : 'brand.border'}>
       {children}
     </Text>
   )
 }
 
-/** Row of headline numbers separated by hairlines. */
-export function StatsStrip({ stats, bg = BG.light, dark = false }: { stats: { to: number; suffix?: string; label: string }[]; bg?: string; dark?: boolean }) {
-  const line = dark ? 'whiteAlpha.200' : 'brand.border'
+/** The closing "Let's talk" block at the bottom of every page. */
+export function CtaBig({
+  title = "Let's build something",
+  highlight = 'that matters.',
+  text = 'Open to consultancy engagements, partnerships, and advisory roles with development organisations across Africa.',
+}: { title?: string; highlight?: string; text?: string }) {
   return (
-    <Box bg={dark ? BG.dark : bg} borderTop="1px solid" borderBottom="1px solid" borderColor={line}>
-      <Container maxW="container.xl">
-        <SimpleGrid columns={{ base: 2, md: stats.length }}>
-          {stats.map((s, i) => (
-            <Box
-              key={s.label} py={{ base: 8, md: 12 }} px={{ base: 2, md: 8 }} textAlign="center"
-              borderStyle="solid"
-              borderColor={line}
-              borderLeftWidth={{ base: i % 2 ? '1px' : 0, md: i ? '1px' : 0 }}
-              borderTopWidth={{ base: i > 1 ? '1px' : 0, md: 0 }}
-              borderRightWidth={0}
-              borderBottomWidth={0}
-            >
-              <Text fontFamily="heading" fontSize={{ base: '4xl', md: '56px' }} fontWeight="600" color={dark ? 'white' : 'gray.900'} letterSpacing="-0.03em" lineHeight="1">
-                <AnimatedCounter to={s.to} suffix={s.suffix ?? ''} />
-              </Text>
-              <Text mt={3} fontSize="sm" color={dark ? 'gray.400' : 'gray.500'} fontWeight="500">{s.label}</Text>
-            </Box>
-          ))}
-        </SimpleGrid>
+    <Box bg="brand.forest" color="brand.paper" position="relative" overflow="hidden" py={{ base: 20, md: 32 }}>
+      <Box position="absolute" right={{ base: '-120px', md: '-60px' }} top="-80px" w="420px" h="420px" rounded="full"
+        border="1px solid" borderColor="whiteAlpha.200" pointerEvents="none" />
+      <Box position="absolute" right={{ base: '-60px', md: '20px' }} top="0px" w="260px" h="260px" rounded="full"
+        border="1px solid" borderColor="whiteAlpha.100" pointerEvents="none" />
+      <Container maxW="container.xl" position="relative">
+        <Eyebrow label="Open to engagements" dark />
+        <Heading as="h2" mt={8} fontSize={{ base: '48px', md: '96px', lg: '112px' }} fontWeight="700"
+          letterSpacing="-0.05em" lineHeight="0.95" maxW="1000px">
+          {title}{' '}
+          <Box as="span" fontStyle="italic" fontWeight="500" color="brand.accent">{highlight}</Box>
+        </Heading>
+        <Flex mt={{ base: 10, md: 14 }} pt={8} borderTop="1px solid" borderColor="whiteAlpha.300"
+          direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'center' }} gap={8}>
+          <Text fontSize={{ base: 'md', md: 'lg' }} color="whiteAlpha.800" maxW="520px" lineHeight="1.7">{text}</Text>
+          <Flex gap={3} wrap="wrap">
+            <Button as={Link} href="/contact" h="56px" px={8} rounded="full" bg="brand.accent" color="brand.ink"
+              fontWeight="700" fontSize="sm" rightIcon={<FaArrowRight size={12} />}
+              _hover={{ bg: 'white', transform: 'translateY(-2px)' }} transition="all 0.2s">
+              Start a Conversation
+            </Button>
+            <ArrowLink href="mailto:opportunityjobs290@gmail.com" dark external>Email me</ArrowLink>
+          </Flex>
+        </Flex>
       </Container>
     </Box>
   )
