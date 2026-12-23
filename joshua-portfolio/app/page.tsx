@@ -166,7 +166,7 @@ export default function Home() {
       <WordMarquee words={["Data Systems", "M&E Frameworks", "Agricultural Technology", "Impact Analytics", "Stakeholder Platforms"]} />
 
       {/* ── AT A GLANCE (bento) ──────────────────────────────────── */}
-      <Box py={SECTION_PY} bg="brand.paper">
+      <Box id="impact" py={SECTION_PY} bg="brand.paper">
         <Container maxW="container.xl">
           <SectionHeader index="02" eyebrow="At a glance" title={<>Impact, <Box as="span" fontStyle="italic" fontWeight="500" color="brand.primary">in numbers.</Box></>} />
           <Grid
@@ -237,7 +237,7 @@ export default function Home() {
       </Box>
 
       {/* ── SERVICES (numbered editorial list) ───────────────────── */}
-      <Box py={SECTION_PY} bg="white">
+      <Box id="services" py={SECTION_PY} bg="white">
         <Container maxW="container.xl">
           <SectionHeader
             index="03"
@@ -274,6 +274,7 @@ export default function Home() {
       </Box>
 
       {/* ── SELECTED WORK ──────────────────────────────────────── */}
+      <Box id="work">
       {/* Desktop: pinned gallery — vertical scroll drives horizontal travel */}
       <Box bg="brand.paper" display={{ base: "none", lg: "block" }}>
         <HorizontalScroll
@@ -351,6 +352,8 @@ export default function Home() {
           ))}
         </Flex>
         <Text textAlign="center" mt={4} fontSize="xs" color="gray.500" letterSpacing="0.1em">SWIPE →</Text>
+      </Box>
+
       </Box>
 
       {/* ── PROCESS ──────────────────────────────────────────────── */}

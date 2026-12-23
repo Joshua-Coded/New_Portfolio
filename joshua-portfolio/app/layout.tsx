@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <style
           dangerouslySetInnerHTML={{
-            __html: `html[data-splash-seen] #splash{display:none}#splash{animation:splash-failsafe 0s linear 6s forwards}@keyframes splash-failsafe{to{visibility:hidden;opacity:0}}`,
+            __html: `html[data-splash-seen] #splash{display:none}#splash{animation:splash-failsafe 0s linear 6s forwards}@keyframes splash-failsafe{to{visibility:hidden;opacity:0}}.splash-grid{grid-template-columns:repeat(2,1fr)}@media(max-width:639px){.splash-choice{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:14px!important;position:relative;min-height:112px;justify-content:flex-end}.splash-num{display:none}.splash-choice>span:nth-child(2){flex:none!important;margin-top:auto;padding-right:4px}.splash-arrow{position:absolute;top:10px;right:10px;width:30px!important;height:30px!important;font-size:13px!important}.splash-label{font-size:21px!important}.splash-note{font-size:11.5px!important;line-height:1.35}}@media(min-width:1024px){.splash-grid{grid-template-columns:repeat(3,1fr)}}`,
           }}
         />
         <noscript>
