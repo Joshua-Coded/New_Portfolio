@@ -306,7 +306,7 @@ export function CtaBig({
               _hover={{ bg: 'white', transform: 'translateY(-2px)' }} transition="all 0.2s">
               Start a Conversation
             </Button>
-            <ArrowLink href="mailto:opportunityjobs290@gmail.com" dark external>Email me</ArrowLink>
+            <ArrowLink href="mailto:j.alana@zanaworld.app" dark external>Email me</ArrowLink>
           </Flex>
         </Flex>
       </Container>

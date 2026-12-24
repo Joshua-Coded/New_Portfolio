@@ -16,7 +16,7 @@ const navLinks = [
 const socialLinks = [
   { icon: FaLinkedin, href: 'https://www.linkedin.com/in/joshua-a-5760b3196/', label: 'LinkedIn' },
   { icon: FaGithub, href: 'https://github.com/Joshua-Coded', label: 'GitHub' },
-  { icon: FaEnvelope, href: 'mailto:opportunityjobs290@gmail.com', label: 'Email' },
+  { icon: FaEnvelope, href: 'mailto:j.alana@zanaworld.app', label: 'Email' },
 ]
 
 const colLabel = { fontSize: 'xs', fontWeight: '700', letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'whiteAlpha.500', mb: 5 }
@@ -53,9 +53,9 @@ export default function Footer() {
             <Text {...colLabel}>Contact</Text>
             <VStack align="flex-start" spacing={3}>
               <Text fontSize="md" color="whiteAlpha.800">Kigali, Rwanda · EAT (UTC+3)</Text>
-              <Text as="a" href="mailto:opportunityjobs290@gmail.com" fontSize="md" color="whiteAlpha.800"
+              <Text as="a" href="mailto:j.alana@zanaworld.app" fontSize="md" color="whiteAlpha.800"
                 _hover={{ color: 'brand.accent' }}>
-                opportunityjobs290@gmail.com
+                j.alana@zanaworld.app
               </Text>
               <Flex gap={2} pt={2}>
                 {socialLinks.map((s) => (

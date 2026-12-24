@@ -18,7 +18,7 @@ const navLinks = [
 const socials = [
   { icon: FaLinkedin, href: 'https://www.linkedin.com/in/joshua-a-5760b3196/', label: 'LinkedIn' },
   { icon: FaGithub, href: 'https://github.com/Joshua-Coded', label: 'GitHub' },
-  { icon: FaEnvelope, href: 'mailto:opportunityjobs290@gmail.com', label: 'Email' },
+  { icon: FaEnvelope, href: 'mailto:j.alana@zanaworld.app', label: 'Email' },
 ]
 
 const ease = [0.76, 0, 0.24, 1] as const
@@ -198,9 +198,9 @@ export default function Navbar() {
                   <Box w={2} h={2} rounded="full" bg="brand.accent" sx={{ animation: 'pulse 2s infinite' }} />
                   <Text fontSize="sm" color="brand.accent" fontWeight="600">Available for engagements</Text>
                 </Flex>
-                <Text as="a" href="mailto:opportunityjobs290@gmail.com" fontFamily="heading" fontSize="xl" color="brand.paper"
+                <Text as="a" href="mailto:j.alana@zanaworld.app" fontFamily="heading" fontSize="xl" color="brand.paper"
                   borderBottom="1px solid" borderColor="brand.accent" pb={1}>
-                  opportunityjobs290@gmail.com
+                  j.alana@zanaworld.app
                 </Text>
                 <Flex gap={2} mt={6}>
                   {socials.map((s) => (

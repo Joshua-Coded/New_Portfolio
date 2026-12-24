@@ -47,8 +47,8 @@ const socialLinks = [
   {
     icon: FaEnvelope,
     label: "Email",
-    value: "opportunityjobs290@gmail.com",
-    href: "mailto:opportunityjobs290@gmail.com",
+    value: "j.alana@zanaworld.app",
+    href: "mailto:j.alana@zanaworld.app",
   },
 ];
 
@@ -103,7 +103,7 @@ export default function Contact() {
     } catch {
       toast({
         title: "Failed to send",
-        description: "Please email me directly at opportunityjobs290@gmail.com",
+        description: "Please email me directly at j.alana@zanaworld.app",
         status: "error",
         duration: 5000,
         isClosable: true,
@@ -147,10 +147,10 @@ export default function Contact() {
               I&apos;d love to connect.
             </Text>
 
-            <Text as="a" href="mailto:opportunityjobs290@gmail.com" display="inline-block" mt={10}
+            <Text as="a" href="mailto:j.alana@zanaworld.app" display="inline-block" mt={10}
               fontFamily="heading" fontSize={{ base: "xl", md: "2xl" }} color="brand.paper"
               borderBottom="2px solid" borderColor="brand.accent" pb={1} _hover={{ color: "brand.accent" }}>
-              opportunityjobs290@gmail.com
+              j.alana@zanaworld.app
             </Text>
 
             <Flex gap={2} mt={8}>

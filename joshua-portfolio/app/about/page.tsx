@@ -52,14 +52,14 @@ const skills = [
 const details = [
   { label: "Location", value: "Kigali, Rwanda" },
   { label: "Organisation", value: "AGRA" },
-  { label: "Email", value: "opportunityjobs290@gmail.com" },
+  { label: "Email", value: "j.alana@zanaworld.app" },
   { label: "LinkedIn", value: "in/joshua-a-5760b3196" },
 ];
 
 const socials = [
   { icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/joshua-a-5760b3196/" },
   { icon: FaGithub, label: "GitHub", href: "https://github.com/Joshua-Coded" },
-  { icon: FaEnvelope, label: "Email", href: "mailto:opportunityjobs290@gmail.com" },
+  { icon: FaEnvelope, label: "Email", href: "mailto:j.alana@zanaworld.app" },
 ];
 
 export default function About() {
